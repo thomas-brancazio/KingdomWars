@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "kingdom_wars:village",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 20,
+    "separation": 8,
+    "salt": 724159836,
+    "exclusion_zone": {
+      "other_set": "kingdom_wars:castle",
+      "chunk_count": 6
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kingdom_wars:item/kingdom_subject_spawn_egg"
+  }
+}

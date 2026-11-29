@@ -1,0 +1,12 @@
+# Gradle's caches and build output (huge, and rebuilt automatically)
+.gradle/
+build/
+out/
+
+# Test worlds, logs and game files from running the mod
+run/
+runs/
+
+# IntelliJ's personal settings
+.idea/
+*.iml

@@ -1,0 +1,720 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.kingdom_knight",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          2,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "horse",
+          "parent": "root",
+          "pivot": [
+            0,
+            11,
+            0
+          ]
+        },
+        {
+          "name": "horse_body",
+          "parent": "horse",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                11,
+                -12
+              ],
+              "size": [
+                10,
+                10,
+                22
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -5.5,
+                9.5,
+                -12.5
+              ],
+              "size": [
+                11,
+                12,
+                23
+              ],
+              "uv": [
+                0,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "neck",
+          "parent": "horse",
+          "pivot": [
+            0,
+            20,
+            -12
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                14,
+                -14
+              ],
+              "size": [
+                4,
+                12,
+                7
+              ],
+              "uv": [
+                80,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -1,
+                15,
+                -6.9
+              ],
+              "size": [
+                2,
+                16,
+                2
+              ],
+              "uv": [
+                72,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "name": "horse_head",
+          "parent": "neck",
+          "pivot": [
+            0,
+            26,
+            -10
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                26,
+                -14
+              ],
+              "size": [
+                6,
+                5,
+                7
+              ],
+              "uv": [
+                102,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -2,
+                26,
+                -19
+              ],
+              "size": [
+                4,
+                5,
+                5
+              ],
+              "uv": [
+                102,
+                12
+              ]
+            },
+            {
+              "origin": [
+                0.55,
+                31,
+                -8
+              ],
+              "size": [
+                2,
+                3,
+                1
+              ],
+              "uv": [
+                120,
+                12
+              ]
+            },
+            {
+              "origin": [
+                -2.55,
+                31,
+                -8
+              ],
+              "size": [
+                2,
+                3,
+                1
+              ],
+              "uv": [
+                120,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tail",
+          "parent": "horse",
+          "pivot": [
+            0,
+            20,
+            10.5
+          ],
+          "rotation": [
+            25,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                9,
+                10.5
+              ],
+              "size": [
+                3,
+                11,
+                3
+              ],
+              "uv": [
+                80,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "name": "front_right_leg",
+          "parent": "horse",
+          "pivot": [
+            -3,
+            11,
+            -10
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                0,
+                -12
+              ],
+              "size": [
+                4,
+                11,
+                4
+              ],
+              "uv": [
+                64,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "front_left_leg",
+          "parent": "horse",
+          "pivot": [
+            3,
+            11,
+            -10
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1,
+                0,
+                -12
+              ],
+              "size": [
+                4,
+                11,
+                4
+              ],
+              "uv": [
+                64,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "back_right_leg",
+          "parent": "horse",
+          "pivot": [
+            -3,
+            11,
+            7
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                0,
+                5
+              ],
+              "size": [
+                4,
+                11,
+                4
+              ],
+              "uv": [
+                64,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "back_left_leg",
+          "parent": "horse",
+          "pivot": [
+            3,
+            11,
+            7
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1,
+                0,
+                5
+              ],
+              "size": [
+                4,
+                11,
+                4
+              ],
+              "uv": [
+                64,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rider",
+          "parent": "root",
+          "pivot": [
+            0,
+            23,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "rider",
+          "pivot": [
+            0,
+            35,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                23,
+                -2
+              ],
+              "size": [
+                8,
+                12,
+                4
+              ],
+              "uv": [
+                104,
+                22
+              ]
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "rider",
+          "pivot": [
+            0,
+            35,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                35,
+                -4
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "uv": [
+                68,
+                40
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                35,
+                -4
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "uv": [
+                68,
+                56
+              ],
+              "inflate": 0.5
+            },
+            {
+              "origin": [
+                -0.5,
+                43.5,
+                -2
+              ],
+              "size": [
+                1,
+                4,
+                4
+              ],
+              "uv": [
+                116,
+                40
+              ]
+            }
+          ]
+        },
+        {
+          "name": "right_arm",
+          "parent": "rider",
+          "pivot": [
+            -5,
+            33,
+            0
+          ],
+          "rotation": [
+            -25,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                23,
+                -2
+              ],
+              "size": [
+                4,
+                12,
+                4
+              ],
+              "uv": [
+                100,
+                40
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left_arm",
+          "parent": "rider",
+          "pivot": [
+            5,
+            33,
+            0
+          ],
+          "rotation": [
+            -35,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                23,
+                -2
+              ],
+              "size": [
+                4,
+                12,
+                4
+              ],
+              "uv": [
+                100,
+                56
+              ]
+            },
+            {
+              "origin": [
+                8,
+                23,
+                -4
+              ],
+              "size": [
+                1,
+                10,
+                8
+              ],
+              "uv": [
+                0,
+                67
+              ]
+            }
+          ]
+        },
+        {
+          "name": "right_leg",
+          "parent": "rider",
+          "pivot": [
+            -6,
+            24,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                22,
+                -1.5
+              ],
+              "size": [
+                3,
+                3,
+                3
+              ],
+              "uv": [
+                84,
+                72
+              ]
+            }
+          ]
+        },
+        {
+          "name": "right_thigh",
+          "parent": "right_leg",
+          "pivot": [
+            -7,
+            23.5,
+            0
+          ],
+          "rotation": [
+            -55,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9,
+                17.5,
+                -2
+              ],
+              "size": [
+                4,
+                6,
+                4
+              ],
+              "uv": [
+                68,
+                72
+              ]
+            }
+          ]
+        },
+        {
+          "name": "right_shin",
+          "parent": "right_thigh",
+          "pivot": [
+            -7,
+            17.5,
+            0
+          ],
+          "rotation": [
+            70,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9,
+                10.5,
+                -2
+              ],
+              "size": [
+                4,
+                7,
+                4
+              ],
+              "uv": [
+                68,
+                82
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left_leg",
+          "parent": "rider",
+          "pivot": [
+            6,
+            24,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                22,
+                -1.5
+              ],
+              "size": [
+                3,
+                3,
+                3
+              ],
+              "uv": [
+                84,
+                72
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left_thigh",
+          "parent": "left_leg",
+          "pivot": [
+            7,
+            23.5,
+            0
+          ],
+          "rotation": [
+            -55,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                5,
+                17.5,
+                -2
+              ],
+              "size": [
+                4,
+                6,
+                4
+              ],
+              "uv": [
+                68,
+                72
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left_shin",
+          "parent": "left_thigh",
+          "pivot": [
+            7,
+            17.5,
+            0
+          ],
+          "rotation": [
+            70,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                5,
+                10.5,
+                -2
+              ],
+              "size": [
+                4,
+                7,
+                4
+              ],
+              "uv": [
+                68,
+                82
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RightHandItem",
+          "parent": "right_arm",
+          "pivot": [
+            -6,
+            23,
+            0
+          ]
+        },
+        {
+          "name": "LeftHandItem",
+          "parent": "left_arm",
+          "pivot": [
+            6,
+            23,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

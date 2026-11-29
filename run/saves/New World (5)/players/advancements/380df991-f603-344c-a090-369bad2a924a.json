@@ -1,0 +1,23 @@
+{
+  "minecraft:adventure/adventuring_time": {
+    "criteria": {
+      "minecraft:savanna_plateau": "2026-11-17 14:22:11 -0500",
+      "minecraft:stony_peaks": "2026-11-17 14:22:10 -0500",
+      "minecraft:forest": "2026-11-17 14:21:15 -0500",
+      "minecraft:sparse_jungle": "2026-11-17 14:33:28 -0500",
+      "minecraft:jungle": "2026-11-17 14:21:24 -0500",
+      "minecraft:river": "2026-11-17 14:21:25 -0500",
+      "minecraft:dripstone_caves": "2026-11-17 14:31:04 -0500",
+      "minecraft:savanna": "2026-11-17 14:22:12 -0500",
+      "minecraft:plains": "2026-11-17 14:20:31 -0500"
+    },
+    "done": false
+  },
+  "minecraft:recipes/decorations/crafting_table": {
+    "criteria": {
+      "unlock_right_away": "2026-11-17 14:20:30 -0500"
+    },
+    "done": true
+  },
+  "DataVersion": 5023
+}

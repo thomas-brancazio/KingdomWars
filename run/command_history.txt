@@ -1,0 +1,50 @@
+/gamemode creative
+/gamemode spectator
+/time set minecraft:noon`
+/time set minecraft:noon
+/gamerule advance_time
+/locate structure kingdom_wars:castle
+/tp @s -1520 ~ -400
+/gamemode spectator
+/kingdom repaveroads
+/time set day
+/kingdom repaveroads
+/gamemode spectator
+/locate structure kingdom_wars:castle
+/tp @s -1408 ~ -2272
+/kingdom roads
+/kingdom buildroads
+/kingdom buildroads eldoria
+/kingdom upgrade smithy
+/kingdom setupgrade eldoria smithy 1
+/gamemode spectator
+/time set day
+/gamerule advance_time false
+/gamemode spectator
+/locate structure kingdom_wars:castle
+/tp @s 160 ~ 128
+/locate structure kingdom_wars:castle
+/tp @s -528 ~ -768
+/gamemode spectator
+/gamemode creative
+/gamemode spectator
+/kingdom war eldoria valoria
+/kingdom camps
+/time set noon
+/kingdom armies
+/tp -1476 ~ -723
+/locate structure kingdom_wars:castle
+/tp @s -592 ~ 992
+/gamemode spectator
+/locate structure kingdom_wars:castle
+/tp @s -1408 ~ -416
+/kingdom buildroads
+/kingdom buildroads eldoria
+/kingdom war thornwald
+/kingdom war thornwald eldoria
+/kingdom armies
+/gamemode creative
+/gamemode spectator
+/locate structure kingdom_wars:castle
+/tp @s -2240 ~ 64
+/kingdom buildroads valoria

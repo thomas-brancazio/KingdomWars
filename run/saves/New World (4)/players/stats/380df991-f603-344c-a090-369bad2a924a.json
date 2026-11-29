@@ -1,0 +1,23 @@
+{
+  "stats": {
+    "minecraft:used": {
+      "minecraft:dirt": 112
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 40565,
+      "minecraft:walk_one_cm": 49,
+      "minecraft:leave_game": 3,
+      "minecraft:walk_under_water_one_cm": 52018,
+      "minecraft:play_time": 40565,
+      "minecraft:jump": 5,
+      "minecraft:time_since_death": 40565,
+      "minecraft:sprint_one_cm": 301,
+      "minecraft:total_world_time": 116848,
+      "minecraft:fly_one_cm": 11041394,
+      "minecraft:walk_on_water_one_cm": 49434,
+      "minecraft:crouch_one_cm": 12,
+      "minecraft:sneak_time": 2095
+    }
+  },
+  "DataVersion": 5023
+}

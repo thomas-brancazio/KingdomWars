@@ -1,0 +1,22 @@
+{
+  "stats": {
+    "minecraft:picked_up": {
+      "minecraft:lantern": 2,
+      "minecraft:wheat_seeds": 2
+    },
+    "minecraft:custom": {
+      "minecraft:sprint_one_cm": 2745,
+      "minecraft:time_since_rest": 22168,
+      "minecraft:walk_one_cm": 360,
+      "minecraft:total_world_time": 11093,
+      "minecraft:leave_game": 1,
+      "minecraft:fly_one_cm": 2168184,
+      "minecraft:crouch_one_cm": 113,
+      "minecraft:sneak_time": 1274,
+      "minecraft:play_time": 11084,
+      "minecraft:jump": 12,
+      "minecraft:time_since_death": 11084
+    }
+  },
+  "DataVersion": 5023
+}

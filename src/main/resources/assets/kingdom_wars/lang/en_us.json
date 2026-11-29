@@ -1,0 +1,14 @@
+{
+  "item.kingdom_wars.royal_crown": "Royal Crown",
+  "item.kingdom_wars.gold_coin": "Gold Coin",
+  "itemGroup.kingdom_wars": "Kingdom Wars",
+  "entity.kingdom_wars.kingdom_soldier": "Kingdom Soldier",
+  "item.kingdom_wars.kingdom_soldier_spawn_egg": "Kingdom Soldier Spawn Egg",
+  "entity.kingdom_wars.kingdom_ruler": "Kingdom Ruler",
+  "entity.kingdom_wars.kingdom_archer": "Kingdom Archer",
+  "item.kingdom_wars.kingdom_archer_spawn_egg": "Kingdom Archer Spawn Egg",
+  "entity.kingdom_wars.kingdom_subject": "Kingdom Subject",
+  "item.kingdom_wars.kingdom_subject_spawn_egg": "Kingdom Subject Spawn Egg",
+  "entity.kingdom_wars.kingdom_knight": "Kingdom Knight",
+  "item.kingdom_wars.kingdom_knight_spawn_egg": "Kingdom Knight Spawn Egg"
+}

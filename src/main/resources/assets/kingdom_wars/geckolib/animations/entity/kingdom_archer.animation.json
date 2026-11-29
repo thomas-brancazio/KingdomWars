@@ -1,0 +1,256 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "move.walk": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              30,
+              0,
+              0
+            ],
+            "0.5": [
+              -30,
+              0,
+              0
+            ],
+            "1.0": [
+              30,
+              0,
+              0
+            ]
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              -30,
+              0,
+              0
+            ],
+            "0.5": [
+              30,
+              0,
+              0
+            ],
+            "1.0": [
+              -30,
+              0,
+              0
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -20,
+              0,
+              0
+            ],
+            "0.5": [
+              5,
+              0,
+              0
+            ],
+            "1.0": [
+              -20,
+              0,
+              0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              25,
+              0,
+              0
+            ],
+            "0.5": [
+              -25,
+              0,
+              0
+            ],
+            "1.0": [
+              25,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "misc.idle": {
+      "loop": true,
+      "animation_length": 3.0,
+      "bones": {
+        "head": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.5": [
+              0,
+              10,
+              0
+            ],
+            "3.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "attack.aim": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -90,
+              -5,
+              0
+            ],
+            "1.0": [
+              -88,
+              -5,
+              0
+            ],
+            "2.0": [
+              -90,
+              -5,
+              0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -90,
+              35,
+              0
+            ],
+            "1.0": [
+              -89,
+              36,
+              0
+            ],
+            "2.0": [
+              -90,
+              35,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              -6,
+              0
+            ],
+            "2.0": [
+              0,
+              -6,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "attack.shoot": {
+      "animation_length": 0.5,
+      "bones": {
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -90,
+              35,
+              0
+            ],
+            "0.06": {
+              "vector": [
+                -75,
+                5,
+                -12
+              ],
+              "easing": "easeOutQuad"
+            },
+            "0.2": [
+              -78,
+              8,
+              -10
+            ],
+            "0.5": {
+              "vector": [
+                -90,
+                35,
+                0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -90,
+              -5,
+              0
+            ],
+            "0.06": {
+              "vector": [
+                -82,
+                -5,
+                0
+              ],
+              "easing": "easeOutQuad"
+            },
+            "0.5": {
+              "vector": [
+                -90,
+                -5,
+                0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              -6,
+              0
+            ],
+            "0.06": {
+              "vector": [
+                0,
+                -2,
+                0
+              ],
+              "easing": "easeOutQuad"
+            },
+            "0.5": {
+              "vector": [
+                0,
+                -6,
+                0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        }
+      }
+    }
+  },
+  "geckolib_format_version": 2
+}
