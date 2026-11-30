@@ -25,7 +25,7 @@ public class KingdomRoads {
     private static final int ROAD_COST = 15;
     private static final int ROAD_SAVING = 40;
 
-    private static final int VILLAGE_EDGE = 20;
+    private static final int VILLAGE_EDGE = 25;
     private static final int CASTLE_EDGE = 24;
 
     private static final int SECTIONS_PER_SECOND = 10;

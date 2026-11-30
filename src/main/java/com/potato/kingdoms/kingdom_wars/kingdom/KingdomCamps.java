@@ -6,10 +6,13 @@ import com.potato.kingdoms.kingdom_wars.entity.KingdomArcherEntity;
 import com.potato.kingdoms.kingdom_wars.entity.KingdomSoldierEntity;
 import com.potato.kingdoms.kingdom_wars.entity.ModEntities;
 // Minecraft
+import com.potato.kingdoms.kingdom_wars.kingdom.fort.Fort;
+import com.potato.kingdoms.kingdom_wars.kingdom.fort.FortSavedData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
@@ -30,6 +33,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 // Java
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -77,6 +81,9 @@ public class KingdomCamps {
 
     private static final double CAMP_SPOT_DISTANCE = 64;
 
+    private static final long CAMP_COOLDOWN = 2 * 24000L;
+    private static final Map<String, Long> LAST_BURNED = new HashMap<>();
+
     // ===== PLANNING CAMPS (on tax day) =====
 
     public static Camp newCamp(Kingdom kingdom, BlockPos site){
@@ -94,6 +101,10 @@ public class KingdomCamps {
 
             BlockPos site = chooseSite(data, kingdom, level.getRandom());
             if(site == null || !data.trySpendGold(kingdom, CAMP_COST)){
+                continue;
+            }
+
+            if(isRecovering(level, kingdom)){
                 continue;
             }
 
@@ -343,6 +354,7 @@ public class KingdomCamps {
     private static void burn(ServerLevel level, KingdomSavedData data, Camp camp, Kingdom attacker){
         data.addRuin(camp, true);
         data.removeCamp(camp);
+        LAST_BURNED.put(camp.owner(), level.getGameTime());
         KingdomArmies.announce(level, Component.literal("🔥 " + attacker.getDisplayName() + " has burned "
                 + camp.ownerKingdom().getDisplayName() + "'s war camp!").withStyle(attacker.getColor(), ChatFormatting.BOLD));
     }
@@ -461,7 +473,7 @@ public class KingdomCamps {
     }
 
     public static boolean isClearSite(KingdomSavedData data, BlockPos site){
-        if(data.findNearestVillage(site, VILLAGE_CLEARANCE) != null){
+        if(data.findNearestVillage(site, VILLAGE_CLEARANCE) != null && !nearOtherBuildings(data, site)){
             return false;
         }
         for(Camp camp : data.getCamps()){
@@ -604,5 +616,42 @@ public class KingdomCamps {
         }
         return y;
     }
+
+    private static final double MIN_FROM_BUILDING = 40;
+
+    private static boolean nearOtherBuildings(KingdomSavedData data, BlockPos site){
+        for(Kingdom kingdom : Kingdom.realms()){
+            for(Upgrade upgrade : Upgrade.values()){
+                BlockPos building = data.getUpgradeSite(kingdom, upgrade);
+                if(building != null && flatDistance(building, site) < MIN_FROM_BUILDING){
+                    return true;
+                }
+            }
+        }
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if(server != null){
+            for(Fort fort : FortSavedData.get(server.overworld()).getForts()){
+                if(flatDistance(fort.center(), site) < MIN_FROM_BUILDING){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static double flatDistance(BlockPos a, BlockPos b) {
+        double dx = a.getX() - b.getX();
+        double dz = a.getZ() - b.getZ();
+        return Math.sqrt(dx * dx + dz * dz);
+    }
+
+    public static boolean isRecovering(ServerLevel level, Kingdom kingdom){
+        Long burnedAt = LAST_BURNED.get(kingdom.name());
+        if(burnedAt == null){
+            return false;
+        }
+        return level.getGameTime() - burnedAt < CAMP_COOLDOWN;
+    }
+
 }
 

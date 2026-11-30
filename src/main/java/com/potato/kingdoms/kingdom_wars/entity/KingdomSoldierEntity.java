@@ -42,6 +42,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
+import com.potato.kingdoms.kingdom_wars.kingdom.fort.KingdomForts;
 
 import java.util.UUID;
 
@@ -290,8 +291,14 @@ public class KingdomSoldierEntity extends PathfinderMob implements GeoEntity {
         super.aiStep();
 
         if(this.level() instanceof ServerLevel serverLevel && this.tickCount % 20 == 0){
+
             if(this.tickCount % 100 == 0 && this.receivesUpgrades()){
                 KingdomUpgrades.applyTo(this, KingdomSavedData.get(serverLevel));
+            }
+
+            if(KingdomForts.isOrphanGuard(serverLevel, this)){
+                this.discard();
+                return;
             }
 
             LivingEntity target = this.getTarget();
@@ -328,7 +335,7 @@ public class KingdomSoldierEntity extends PathfinderMob implements GeoEntity {
                 }
                 if(this.getTarget() == null && this.blockPosition().distSqr(this.workPost) > 10 * 10){
                     this.getNavigation().moveTo(this.workPost.getX() + 0.5, this.workPost.getY(),
-                            this.workPost.getZ() + 5.0, 1);
+                            this.workPost.getZ() + 0.5, 1);
                 }
                 else{
                     KingdomBuildings.doWork(serverLevel, this);
@@ -451,6 +458,9 @@ public class KingdomSoldierEntity extends PathfinderMob implements GeoEntity {
     @Override
     public void die(DamageSource damageSource){
         super.die(damageSource);
+        if(this.level() instanceof ServerLevel serverLevel){
+            KingdomForts.onGuardDied(serverLevel, this);
+        }
         if(this.garrisonOf != null && this.level() instanceof ServerLevel serverLevel){
             KingdomSavedData data = KingdomSavedData.get(serverLevel);
             Kingdom kingdom = Kingdom.fromName(this.garrisonOf);

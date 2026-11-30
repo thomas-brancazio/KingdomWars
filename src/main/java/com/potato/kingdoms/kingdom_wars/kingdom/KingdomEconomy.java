@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import com.potato.kingdoms.kingdom_wars.kingdom.fort.KingdomForts;
 
 @EventBusSubscriber(modid = Kingdom_wars.MODID)
 public class KingdomEconomy {
@@ -90,6 +91,7 @@ public class KingdomEconomy {
         KingdomUpgrades.buyUpgrades(level, data);
         KingdomRoads.planRoads(level, data);
         KingdomCamps.planCamps(level, data);
+        KingdomForts.planForts(level, data);
         KingdomArmies.raiseArmies(level, data);
 
         for(Kingdom kingdom : Kingdom.realms()){

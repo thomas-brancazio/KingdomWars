@@ -18,6 +18,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 // Java
 import java.util.*;
 
+import com.potato.kingdoms.kingdom_wars.kingdom.fort.KingdomForts;
+
 @EventBusSubscriber(modid = Kingdom_wars.MODID)
 public class KingdomLoyalty {
     public static final int CALM_HAPPINESS = 60;
@@ -196,6 +198,12 @@ public class KingdomLoyalty {
             factors.add(new MoodFactor(event.type().getDisplayName() + " (" + event.daysLeft() + " days)",
                     event.type().getMood()));
         }
+
+        String fort = KingdomForts.guardedBy(kingdom, village);
+        if(fort != null){
+            factors.add(new MoodFactor("Guarded by a " + fort, KingdomForts.FORT_MOOD));
+        }
+
         return factors;
     }
 

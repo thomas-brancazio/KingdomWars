@@ -4,6 +4,7 @@ package com.potato.kingdoms.kingdom_wars.kingdom.road;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 // Minecraft: a block position
+import com.potato.kingdoms.kingdom_wars.kingdom.Kingdom;
 import net.minecraft.core.BlockPos;
 
 public record Road(String owner, long from, long to, long paved) {
@@ -37,5 +38,9 @@ public record Road(String owner, long from, long to, long paved) {
 
     public Road withPaved(int section){
         return new Road(this.owner, this.from, this.to, this.paved | (1L << section));
+    }
+
+    public Road withOwner(Kingdom newOwner){
+        return new Road(newOwner.name(), this.from, this.to, this.paved);
     }
 }

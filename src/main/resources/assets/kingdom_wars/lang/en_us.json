@@ -10,5 +10,6 @@
   "entity.kingdom_wars.kingdom_subject": "Kingdom Subject",
   "item.kingdom_wars.kingdom_subject_spawn_egg": "Kingdom Subject Spawn Egg",
   "entity.kingdom_wars.kingdom_knight": "Kingdom Knight",
-  "item.kingdom_wars.kingdom_knight_spawn_egg": "Kingdom Knight Spawn Egg"
+  "item.kingdom_wars.kingdom_knight_spawn_egg": "Kingdom Knight Spawn Egg",
+  "generator.kingdom_wars.kingdoms": "Kingdom Wars"
 }

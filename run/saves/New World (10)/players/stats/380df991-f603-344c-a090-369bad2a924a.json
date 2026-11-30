@@ -1,17 +1,31 @@
 {
   "stats": {
     "minecraft:custom": {
-      "minecraft:time_since_rest": 39232,
-      "minecraft:walk_one_cm": 63,
-      "minecraft:total_world_time": 19627,
+      "minecraft:time_since_rest": 59046,
+      "minecraft:walk_one_cm": 4180,
       "minecraft:leave_game": 1,
-      "minecraft:fly_one_cm": 4561693,
-      "minecraft:walk_under_water_one_cm": 77,
-      "minecraft:walk_on_water_one_cm": 45,
-      "minecraft:sneak_time": 3204,
-      "minecraft:play_time": 19616,
-      "minecraft:jump": 1,
-      "minecraft:time_since_death": 19616
+      "minecraft:damage_taken": 30,
+      "minecraft:play_time": 29523,
+      "minecraft:jump": 129,
+      "minecraft:time_since_death": 29523,
+      "minecraft:sprint_one_cm": 29549,
+      "minecraft:fall_one_cm": 600,
+      "minecraft:total_world_time": 32836,
+      "minecraft:fly_one_cm": 4923904,
+      "minecraft:crouch_one_cm": 4,
+      "minecraft:sneak_time": 2207
+    },
+    "minecraft:used": {
+      "minecraft:oak_fence": 9,
+      "minecraft:grass_block": 26,
+      "minecraft:spruce_planks": 25
+    },
+    "minecraft:picked_up": {
+      "minecraft:sweet_berries": 8,
+      "minecraft:spruce_sapling": 1,
+      "minecraft:stick": 4,
+      "minecraft:poppy": 1,
+      "minecraft:bone": 1
     }
   },
   "DataVersion": 5023

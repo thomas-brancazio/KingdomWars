@@ -25,7 +25,7 @@ public enum FortType {
     }
 
     public int size(){
-        return this.size();
+        return this.size;
     }
 
     public int cost(){

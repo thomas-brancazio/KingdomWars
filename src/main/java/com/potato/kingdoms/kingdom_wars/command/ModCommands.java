@@ -40,6 +40,11 @@ import java.util.UUID;
 
 import com.potato.kingdoms.kingdom_wars.entity.ModEntities;
 
+import com.potato.kingdoms.kingdom_wars.kingdom.fort.Fort;
+import com.potato.kingdoms.kingdom_wars.kingdom.fort.FortSavedData;
+import com.potato.kingdoms.kingdom_wars.kingdom.fort.FortType;
+import com.potato.kingdoms.kingdom_wars.kingdom.fort.KingdomForts;
+
 
 @EventBusSubscriber(modid = Kingdom_wars.MODID)
 public class ModCommands {
@@ -57,6 +62,7 @@ public class ModCommands {
         LiteralArgumentBuilder<CommandSourceStack> setUpgrade = Commands.literal("setupgrade");
         LiteralArgumentBuilder<CommandSourceStack> buyUpgrade = Commands.literal("upgrade");
         LiteralArgumentBuilder<CommandSourceStack> buildRoads = Commands.literal("buildroads");
+        LiteralArgumentBuilder<CommandSourceStack> buildFort = Commands.literal("buildfort");
 
         for(TaxLevel taxLevel : TaxLevel.values()){
             taxes.then(Commands.literal(taxLevel.name().toLowerCase(Locale.ROOT))
@@ -79,6 +85,13 @@ public class ModCommands {
                     .executes(context -> showUpgrades(context.getSource(), kingdom)));
             buildRoads.then(Commands.literal(name)
                     .executes(context -> buildRoadsCommand(context.getSource(), kingdom)));
+
+            LiteralArgumentBuilder<CommandSourceStack> fortKingdom = Commands.literal(name);
+            for (FortType type : FortType.values()) {
+                fortKingdom.then(Commands.literal(type.file())
+                        .executes(context -> buildFortCommand(context.getSource(), kingdom, type)));
+            }
+            buildFort.then(fortKingdom);
 
             LiteralArgumentBuilder<CommandSourceStack> setFor = Commands.literal(name);
             for (Upgrade upgrade : Upgrade.values()) {
@@ -129,6 +142,9 @@ public class ModCommands {
                 .then(setUpgrade)
                 .then(buyUpgrade)
                 .then(buildRoads)
+                .then(buildFort)
+                .then(Commands.literal("forts")
+                        .executes(context -> showForts(context.getSource())))
                 .then(Commands.literal("roads").executes(context -> showRoads(context.getSource())))
                 .then(Commands.literal("camps")
                         .executes(context -> showCamps(context.getSource())))
@@ -501,6 +517,11 @@ public class ModCommands {
 
     private static int buildCampCommand(CommandSourceStack source, Kingdom kingdom){
         KingdomSavedData data = KingdomSavedData.get(source.getLevel());
+        if (KingdomCamps.isRecovering(source.getLevel(), kingdom)) {
+            source.sendFailure(Component.literal(kingdom.getDisplayName()
+                    + " is still recovering from losing its last camp."));
+            return 0;
+        }
         if(data.getCapital(kingdom) == null || data.getEnemiesOf(kingdom).isEmpty()){
             source.sendFailure(Component.literal(kingdom.getDisplayName() + " needs a capital and a war to build a camp."));
             return 0;
@@ -632,6 +653,44 @@ public class ModCommands {
             source.sendSuccess(() -> Component.literal(owner.getDisplayName() + " road: " + from.getX() + ", " + from.getZ()
                             + " → " + to.getX() + ", " + to.getZ() + " (" + done + "/" + sections + " sections laid)")
                     .withStyle(owner.getColor()), false);
+        }
+        return 1;
+    }
+
+    private static int buildFortCommand(CommandSourceStack source, Kingdom kingdom, FortType type) {
+        ServerLevel level = source.getLevel();
+        KingdomSavedData data = KingdomSavedData.get(level);
+        FortSavedData forts = FortSavedData.get(level);
+        if (data.getCapital(kingdom) == null) {
+            source.sendFailure(Component.literal(kingdom.getDisplayName() + " has no capital."));
+            return 0;
+        }
+        Fort fort = KingdomForts.chooseSite(level, data, forts, kingdom, type);
+        if (fort == null) {
+            source.sendFailure(Component.literal("No site found. Watchtowers need roads (/kingdom buildroads), "
+                    + "outposts need villages, and both need open space."));
+            return 0;
+        }
+        forts.updateFort(fort);
+        source.sendSuccess(() -> Component.literal(kingdom.getDisplayName() + " will build a " + type.file() + " at "
+                        + fort.center().getX() + ", " + fort.center().getZ() + " once that area is loaded.")
+                .withStyle(kingdom.getColor()), true);
+        return 1;
+    }
+
+    private static int showForts(CommandSourceStack source) {
+        List<Fort> forts = FortSavedData.get(source.getLevel()).getForts();
+        if (forts.isEmpty()) {
+            source.sendSuccess(() -> Component.literal("No forts."), false);
+            return 1;
+        }
+        for (Fort fort : forts) {
+            FortType type = fort.fortType();
+            String line = fort.ownerKingdom().getDisplayName() + " " + type.file() + " at "
+                    + fort.center().getX() + ", " + fort.center().getZ()
+                    + (fort.built() ? " [built]" : " [planned]")
+                    + " guards " + (fort.soldiers() + fort.archers()) + "/" + (type.soldiers() + type.archers());
+            source.sendSuccess(() -> Component.literal(line).withStyle(fort.ownerKingdom().getColor()), false);
         }
         return 1;
     }

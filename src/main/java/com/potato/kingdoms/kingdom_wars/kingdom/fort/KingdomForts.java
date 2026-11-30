@@ -40,6 +40,7 @@ import net.minecraft.world.entity.EntityType;
 // Minecraft: dye colors
 import net.minecraft.world.item.DyeColor;
 // Minecraft: the world, blocks, and block states
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -47,6 +48,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.WallBannerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 // Minecraft: structure files
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 // Minecraft: boxes and points in space
@@ -103,6 +105,7 @@ public class KingdomForts {
     private static final int[][] OUTPOST_SOLDIER_SPOTS = {{0, 0, 0}, {1, 0, 3}, {-2, 0, 4}};
     private static final int[][] OUTPOST_ARCHER_SPOTS = {{4, 4, -4}};
 
+    private static final Set<Long> BAD_SITES = new HashSet<>();
     private static final Set<String> SPOTTED = new HashSet<>();
 
     public static void planForts(ServerLevel level, KingdomSavedData data){
@@ -111,7 +114,7 @@ public class KingdomForts {
             if(data.getCapital(kingdom) == null || data.isThroneEmpty(kingdom)){
                 continue;
             }
-            //rehireGuards(data, forts, kingdom);
+            rehireGuards(data, forts, kingdom);
 
             if(!data.getEnemiesOf(kingdom).isEmpty()){
                 continue;
@@ -127,6 +130,16 @@ public class KingdomForts {
             }
 
             Fort fort = chooseSite(level, data, forts, kingdom, type);
+
+            if (fort == null) {
+                FortType other = (type == FortType.WATCHTOWER) ? FortType.OUTPOST : FortType.WATCHTOWER;
+                int max = (other == FortType.WATCHTOWER) ? MAX_WATCHTOWERS : MAX_OUTPOSTS;
+                if (forts.countOf(kingdom, other) < max && data.getGold(kingdom) >= other.cost() + GOLD_RESERVE) {
+                    type = other;
+                    fort = chooseSite(level, data, forts, kingdom, type);
+                }
+            }
+
             if(fort == null || !data.trySpendGold(kingdom, type.cost())){
                 continue;
             }
@@ -172,8 +185,8 @@ public class KingdomForts {
         }
         for(int i = 0; i < SITE_TRIES; i++){
             Road road = roads.get(random.nextInt(roads.size()));
-            BlockPos from = BlockPos.of(road.from());
-            BlockPos to = BlockPos.of(road.to());
+            BlockPos from = road.fromPos();
+            BlockPos to = road.toPos();
 
             double along = 0.3 + random.nextDouble() * 0.4;
             double x = from.getX() + (to.getX() - from.getX()) * along;
@@ -199,34 +212,38 @@ public class KingdomForts {
         return null;
     }
 
-    public static Fort chooseFrontierSite(ServerLevel level, KingdomSavedData data, FortSavedData forts, Kingdom kingdom){
+    private static Fort chooseFrontierSite(ServerLevel level, KingdomSavedData data, FortSavedData forts, Kingdom kingdom) {
         RandomSource random = level.getRandom();
         BlockPos capital = data.getCapital(kingdom);
         List<BlockPos> villages = new ArrayList<>(data.getVillagesOf(kingdom));
         villages.sort(Comparator.comparingDouble(village -> -flatDistance(village, capital)));
+        List<BlockPos> frontier = new ArrayList<>(villages.subList(0, Math.max(1, (villages.size() + 1) / 2)));
+        Collections.shuffle(frontier, new Random(random.nextLong()));
 
-        for(int i = 0; i < Math.min(SITE_TRIES, villages.size()); i++){
-            BlockPos village = villages.get(i);
-            double angle = Math.atan2(village.getZ() - capital.getZ(), village.getX() - capital.getX());
-            angle += (random.nextDouble() - 0.5) * 0.8;
-
-            double dirX = Math.cos(angle);
-            double dirZ = Math.sin(angle);
-
-            BlockPos site = BlockPos.containing(village.getX() + dirX * FRONTIER_DISTANCE, village.getY(),
-                    village.getZ() + dirZ * FRONTIER_DISTANCE);
-            BlockPos edge = BlockPos.containing(village.getX() + dirX * VILLAGE_EDGE, village.getY(),
-                    village.getZ() + dirZ * VILLAGE_EDGE);
-
-            if(isClear(data, forts, site)){
-                return new Fort(kingdom.name(), FortType.OUTPOST.name(), site.asLong(), edge.asLong(),
-                        false, FortType.OUTPOST.soldiers(), FortType.OUTPOST.archers());
+        for (BlockPos village : frontier) {
+            double outward = Math.atan2(village.getZ() - capital.getZ(), village.getX() - capital.getX());
+            for (int attempt = 0; attempt < 4; attempt++) {
+                double angle = outward + (random.nextDouble() - 0.5) * 1.8;
+                double distance = FRONTIER_DISTANCE - 8 + random.nextInt(25);
+                double dirX = Math.cos(angle);
+                double dirZ = Math.sin(angle);
+                BlockPos site = BlockPos.containing(village.getX() + dirX * distance, village.getY(),
+                        village.getZ() + dirZ * distance);
+                BlockPos edge = BlockPos.containing(village.getX() + dirX * VILLAGE_EDGE, village.getY(),
+                        village.getZ() + dirZ * VILLAGE_EDGE);
+                if (isClear(data, forts, site)) {
+                    return new Fort(kingdom.name(), FortType.OUTPOST.name(), site.asLong(), edge.asLong(),
+                            false, FortType.OUTPOST.soldiers(), FortType.OUTPOST.archers());
+                }
             }
         }
         return null;
     }
 
     private static boolean isClear(KingdomSavedData data, FortSavedData forts, BlockPos site){
+        if (BAD_SITES.contains(chunkKey(site))) {
+            return false;
+        }
         if(data.findNearestVillage(site, MIN_FROM_VILLAGE) != null){
             return false;
         }
@@ -254,6 +271,324 @@ public class KingdomForts {
         double dx = a.getX() - b.getX();
         double dz = a.getZ() - b.getZ();
         return Math.sqrt(dx * dx + dz * dz);
+    }
+
+    @SubscribeEvent
+    public static void onLevelTick(LevelTickEvent.Post event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD
+                || level.getGameTime() % 20 != 0) {
+            return;
+        }
+        KingdomSavedData data = KingdomSavedData.get(level);
+        FortSavedData forts = FortSavedData.get(level);
+        SPOTTED.removeIf(key -> data.getArmy(key.substring(key.indexOf('/') + 1)) == null);
+
+        for (Fort fort : forts.getForts()) {
+            if (data.getCapital(fort.ownerKingdom()) == null) {
+                forts.removeFort(fort);
+                continue;
+            }
+
+            spotArmies(level, data, fort);
+
+            BlockPos center = fort.center();
+            int reach = fort.fortType().size() / 2 + 8;
+            if (!level.hasChunksAt(center.getX() - reach, center.getZ() - reach, center.getX() + reach, center.getZ() + reach)) {
+                continue;
+            }
+            if (!fort.built()) {
+                build(level, data, forts, fort);
+            } else {
+                postGuards(level, fort);
+            }
+        }
+    }
+
+    // ===== BUILDING =====
+
+    private static void build(ServerLevel level, KingdomSavedData data, FortSavedData forts, Fort fort){
+        FortType type = fort.fortType();
+        BlockPos center = fort.center();
+
+        int half = type.size() / 2;
+
+        if(!level.hasChunkAt(fort.pathEnd())){
+            return;
+        }
+
+        int groundY = checkSite(level, center, half);
+        if(groundY == Integer.MIN_VALUE){
+            data.addGold(fort.ownerKingdom(), type.cost());
+            forts.removeFort(fort);
+            BAD_SITES.add(chunkKey(center));
+            Kingdom_wars.LOGGER.info("Fort site at " + center.getX() + ", " + center.getZ() + " was unsuitable, cancelled.");
+            return;
+        }
+
+        Identifier id = Identifier.fromNamespaceAndPath(Kingdom_wars.MODID, "fort/" + type.file());
+        Optional<StructureTemplate> template = level.getStructureTemplateManager().get(id);
+        if(template.isEmpty()){
+            Kingdom_wars.LOGGER.error("Could not find the fort structure: " + id);
+            return;
+        }
+
+        clearTree(level, center, half, groundY);
+
+        Direction facing = fort.facing();
+        StructurePlaceSettings settings = new StructurePlaceSettings()
+                .setRotation(rotationFor(facing))
+                .setRotationPivot(new BlockPos(half, 0 , half));
+
+
+        BlockPos corner = new BlockPos(center.getX() - half, groundY - FOUNDATION, center.getZ() - half);
+        template.get().placeInWorld(level, corner, corner, settings, level.getRandom(), Block.UPDATE_ALL);
+
+        paint(level, corner, type.size(), dyeOf(fort.ownerKingdom()));
+
+        BlockPos door = center.relative(facing, half + 1);
+        KingdomRoads.layPath(level, door, fort.pathEnd());
+
+        forts.removeFort(fort);
+        forts.updateFort(fort.asBuilt(groundY + 1));
+    }
+
+    private static int checkSite(ServerLevel level, BlockPos center, int half){
+        int[][] samples = {{0, 0}, {-half, -half}, {half, -half}, {-half, half}, {half, half}};
+        int lowest = Integer.MAX_VALUE;
+        int highest = Integer.MIN_VALUE;
+
+        for(int[] sample : samples){
+            int x = center.getX() + sample[0];
+            int z = center.getZ() + sample[1];
+            int y = KingdomCamps.findGround(level, x, z);
+            BlockState ground = level.getBlockState(new BlockPos(x, y, z));
+            if(!ground.getFluidState().isEmpty()){
+                return Integer.MIN_VALUE;
+            }
+            if(isBuiltBlock(ground)){
+                return Integer.MIN_VALUE;
+            }
+            lowest = Math.min(lowest, y);
+            highest = Math.max(highest, y);
+        }
+
+        int allowed = MAX_UNEVEN + (half - 4);
+        if(highest - lowest > allowed){
+            return Integer.MIN_VALUE;
+        }
+
+        return KingdomCamps.findGround(level, center.getX(), center.getZ());
+    }
+
+    private static boolean isBuiltBlock(BlockState state) {
+        return state.is(BlockTags.PLANKS) || state.is(BlockTags.WOOL) || state.is(Blocks.DIRT_PATH)
+                || state.is(Blocks.COBBLESTONE) || state.is(Blocks.STONE_BRICKS);
+    }
+
+    private static void clearTree(ServerLevel level, BlockPos center, int half, int groundY){
+        BlockPos from = new BlockPos(center.getX() - half, groundY + 1, center.getZ() - half);
+        BlockPos to = new BlockPos(center.getX() + half, groundY + 30, center.getZ() + half);
+        for(BlockPos pos : BlockPos.betweenClosed(from, to)){
+            BlockState state = level.getBlockState(pos);
+            if (state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)) {
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
+    }
+
+    private static Rotation rotationFor(Direction facing){
+        return switch (facing) {
+            case WEST -> Rotation.CLOCKWISE_90;
+            case NORTH -> Rotation.CLOCKWISE_180;
+            case EAST -> Rotation.COUNTERCLOCKWISE_90;
+            default -> Rotation.NONE;
+        };
+    }
+
+    private static void paint(ServerLevel level, BlockPos corner, int size, DyeColor color){
+        for(BlockPos pos : BlockPos.betweenClosed(corner, corner.offset(size - 1, 25, size - 1))){
+            BlockState state = level.getBlockState(pos);
+            if(state.is(Blocks.WOOL.red())){
+                level.setBlock(pos, Blocks.WOOL.pick(color).defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            else if(state.is(Blocks.WALL_BANNER.red())){
+                BlockState banner = Blocks.WALL_BANNER.pick(color).defaultBlockState().setValue(WallBannerBlock.FACING, state.getValue(WallBannerBlock.FACING));
+                level.setBlock(pos, banner, Block.UPDATE_CLIENTS);
+            }
+        }
+    }
+
+    private static DyeColor dyeOf(Kingdom kingdom) {
+        return switch (kingdom.getColor()) {
+            case BLUE, DARK_BLUE, AQUA, DARK_AQUA -> DyeColor.BLUE;
+            case GREEN, DARK_GREEN -> DyeColor.GREEN;
+            case GOLD, YELLOW -> DyeColor.YELLOW;
+            case DARK_PURPLE, LIGHT_PURPLE -> DyeColor.PURPLE;
+            case GRAY, DARK_GRAY, BLACK -> DyeColor.GRAY;
+            case WHITE -> DyeColor.WHITE;
+            default -> DyeColor.RED;
+        };
+    }
+
+    // ===== GUARDS =====
+
+    private static void postGuards(ServerLevel level, Fort fort){
+        String tag = FORT_TAG_PREFIX + fort.pos();
+        AABB area = new AABB(fort.center()).inflate(32, 24, 32);
+        List<KingdomSoldierEntity> swordsmen = new ArrayList<>();
+        List<KingdomSoldierEntity> archers = new ArrayList<>();
+        for (KingdomSoldierEntity guard : level.getEntitiesOfClass(KingdomSoldierEntity.class, area,
+                soldier -> soldier.isAlive() && soldier.entityTags().contains(tag))) {
+            if (guard instanceof KingdomArcherEntity) {
+                archers.add(guard);
+            } else {
+                swordsmen.add(guard);
+            }
+        }
+
+        boolean tower = fort.fortType() == FortType.WATCHTOWER;
+        int[][] soldierSpots = tower ? new int[0][] : OUTPOST_SOLDIER_SPOTS;
+        int[][] archerSpots = tower ? WATCHTOWER_ARCHER_SPOTS : OUTPOST_ARCHER_SPOTS;
+
+        match(level, fort, tag, swordsmen, fort.soldiers(), ModEntities.KINGDOM_SOLDIER.get(), soldierSpots);
+        match(level, fort, tag, archers, fort.archers(), ModEntities.KINGDOM_ARCHER.get(), archerSpots);
+    }
+
+    private static void match(ServerLevel level, Fort fort, String tag, List<KingdomSoldierEntity> present,
+                              int wanted, EntityType<? extends KingdomSoldierEntity> type, int[][] spots){
+        for(int i = wanted; i < present.size(); i++){
+            present.get(i).discard();
+        }
+
+        for(int i = 0; i < Math.min(wanted, present.size()); i++){
+            keepAtPost(present.get(i), spotFor(fort, spots, i));
+        }
+
+        for(int i = present.size(); i < wanted; i++){
+            BlockPos spot = spotFor(fort, spots, i);
+            KingdomSoldierEntity guard = CastleKingdoms.spawnUnit(level, type, fort.ownerKingdom(),
+                    spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
+            if(guard != null){
+                guard.addTag(GUARD_TAG);
+                guard.addTag(tag);
+                guard.setPersistenceRequired();
+            }
+        }
+    }
+
+    private static BlockPos spotFor(Fort fort, int[][] spots, int i) {
+        int[] spot = spots[i % spots.length];
+        BlockPos offset = new BlockPos(spot[0], spot[1], spot[2]).rotate(rotationFor(fort.facing()));
+        return fort.center().offset(offset);
+    }
+
+    private static void keepAtPost(KingdomSoldierEntity guard, BlockPos spot){
+        if(guard.getTarget() != null){
+            return;
+        }
+
+        Vec3 post = Vec3.atBottomCenterOf(spot);
+        if(guard.position().distanceToSqr(post) <= LEASH * LEASH){
+            return;
+        }
+
+        if(guard instanceof KingdomArcherEntity && guard.getY() < spot.getY() - 3){
+            guard.teleportTo(post.x, post.y, post.z);
+            return;
+        }
+
+        guard.getNavigation().moveTo(post.x, post.y, post.z, 1.0);
+    }
+
+    private static Fort fortOf(ServerLevel level, Entity guard){
+        for(String tag : guard.entityTags()){
+            if(tag.startsWith(FORT_TAG_PREFIX)){
+                long pos = Long.parseLong(tag.substring(FORT_TAG_PREFIX.length()));
+                return FortSavedData.get(level).getFort(pos);
+            }
+        }
+        return null;
+    }
+
+    public static boolean isOrphanGuard(ServerLevel level, Entity guard){
+        return guard.entityTags().contains(GUARD_TAG) && fortOf(level, guard) == null;
+    }
+
+    public static void onGuardDied(ServerLevel level, KingdomSoldierEntity guard){
+        Fort fort = fortOf(level, guard);
+        if(fort == null){
+            return;
+        }
+        Fort fewer = (guard instanceof KingdomArcherEntity)
+                ? fort.withGuards(fort.soldiers(), Math.max(0, fort.archers() - 1))
+                : fort.withGuards(Math.max(0, fort.soldiers() - 1), fort.archers());
+        FortSavedData.get(level).updateFort(fewer);
+    }
+
+    private static void rehireGuards(KingdomSavedData data, FortSavedData forts, Kingdom kingdom){
+        for(Fort fort : forts.getFortsOf(kingdom)){
+            FortType type = fort.fortType();
+            int missing = (type.soldiers() - fort.soldiers()) + (type.archers() - fort.archers());
+            if(missing <= 0 || !data.trySpendGold(kingdom, missing * GUARD_COST)){
+                continue;
+            }
+            forts.updateFort(fort.withGuards(type.soldiers(), type.archers()));
+        }
+    }
+
+    private static void spotArmies(ServerLevel level, KingdomSavedData data, Fort fort){
+        Kingdom owner = fort.ownerKingdom();
+        BlockPos center = fort.center();
+        double sight = fort.fortType().sight();
+        for(WarParty party : data.getArmies()){
+            Kingdom marcher = party.ownerKingdom();
+            if(marcher == owner || !(data.getEnemiesOf(owner).contains(marcher) || marcher.isRebels())){
+                continue;
+            }
+            double dx = party.x() - center.getX();
+            double dz = party.z() - center.getZ();
+            if (dx * dx + dz * dz > sight * sight) {
+                continue;
+            }
+            if(!SPOTTED.add(fort.pathTo() + "/" + party.id())){
+                continue;
+            }
+
+            BlockPos target = party.targetPos();
+            KingdomArmies.announce(level, Component.literal("👁 " + owner.getDisplayName() + "'s " + fort.fortType().file()
+                            + " spots " + marcher.getDisplayName() + "'s army of " + party.size() + " near "
+                            + (int) party.x() + ", " + (int) party.z() + ", marching on " + target.getX() + ", " + target.getZ() + "!")
+                    .withStyle(owner.getColor(), ChatFormatting.BOLD));
+        }
+    }
+
+    public static double defenseBonus(ServerLevel level, Kingdom holder, BlockPos target){
+        double bonus = 0;
+        for(Fort fort : FortSavedData.get(level).getFortsOf(holder)){
+            if(flatDistance(fort.center(), target) <= PROTECT_RANGE){
+                bonus += fort.soldiers() + fort.archers();
+            }
+        }
+        return bonus;
+    }
+
+    public static String guardedBy(Kingdom kingdom, BlockPos village){
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if(server == null){
+            return null;
+        }
+        for (Fort fort : FortSavedData.get(server.overworld()).getFortsOf(kingdom)) {
+            if (flatDistance(fort.center(), village) <= PROTECT_RANGE) {
+                return fort.fortType().file();
+            }
+        }
+        return null;
+    }
+
+    private static long chunkKey(BlockPos pos) {
+        long chunkX = pos.getX() >> 4;
+        long chunkZ = pos.getZ() >> 4;
+        return (chunkX << 32) | (chunkZ & 0xFFFFFFFFL);
     }
 
 

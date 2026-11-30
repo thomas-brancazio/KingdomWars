@@ -1,31 +1,15 @@
 {
   "stats": {
     "minecraft:custom": {
-      "minecraft:sprint_one_cm": 9463,
-      "minecraft:time_since_rest": 11080,
-      "minecraft:walk_one_cm": 1738,
-      "minecraft:total_world_time": 6617,
-      "minecraft:fly_one_cm": 204546,
-      "minecraft:sneak_time": 17,
-      "minecraft:play_time": 5540,
-      "minecraft:interact_with_blast_furnace": 1,
-      "minecraft:jump": 53,
-      "minecraft:time_since_death": 5540,
-      "minecraft:drop": 3
-    },
-    "minecraft:used": {
-      "minecraft:deepslate_bricks": 1
-    },
-    "minecraft:dropped": {
-      "minecraft:wheat_seeds": 1,
-      "minecraft:wildflowers": 2
-    },
-    "minecraft:picked_up": {
-      "minecraft:lantern": 2,
-      "minecraft:wheat_seeds": 1,
-      "minecraft:wildflowers": 8,
-      "minecraft:cornflower": 2,
-      "minecraft:azure_bluet": 5
+      "minecraft:sprint_one_cm": 45,
+      "minecraft:time_since_rest": 2130,
+      "minecraft:walk_one_cm": 25,
+      "minecraft:total_world_time": 1073,
+      "minecraft:leave_game": 1,
+      "minecraft:fly_one_cm": 163097,
+      "minecraft:play_time": 1065,
+      "minecraft:jump": 4,
+      "minecraft:time_since_death": 1065
     }
   },
   "DataVersion": 5023

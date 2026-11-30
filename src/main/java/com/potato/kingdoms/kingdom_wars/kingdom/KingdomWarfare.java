@@ -5,6 +5,7 @@ import com.potato.kingdoms.kingdom_wars.Kingdom_wars;
 import com.potato.kingdoms.kingdom_wars.entity.KingdomSoldierEntity;
 import com.potato.kingdoms.kingdom_wars.entity.KingdomSubjectEntity;
 // Minecraft
+import com.potato.kingdoms.kingdom_wars.kingdom.road.RoadSavedData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -21,6 +22,8 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import com.potato.kingdoms.kingdom_wars.kingdom.fort.KingdomForts;
 
 @EventBusSubscriber(modid = Kingdom_wars.MODID)
 public class KingdomWarfare {
@@ -220,6 +223,8 @@ public class KingdomWarfare {
                 * KingdomUpgrades.power(data, party.ownerKingdom());
         double baseDefense = isVillage ? VILLAGE_GARRISON : KingdomGarrisons.capitalDefense(data, party.enemyKingdom());
         double defense = baseDefense * (0.75 + level.getRandom().nextDouble() * 0.5);
+
+        defense += KingdomForts.defenseBonus(level, holder, target);
 
         if(attack < defense){
             data.removeArmy(party.id());
@@ -475,6 +480,11 @@ public class KingdomWarfare {
             data.setVillageOwner(village, null);
             freed++;
         }
+
+        if(conqueror != null && !conqueror.isRebels()){
+            int roads = RoadSavedData.get(level).transferRoads(loser, conqueror);
+        }
+
         data.removeCapital(loser);
         data.makePeaceWithAll(loser);
 

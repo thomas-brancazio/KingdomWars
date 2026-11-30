@@ -5,6 +5,7 @@ import com.potato.kingdoms.kingdom_wars.Kingdom_wars;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 // Minecraft
+import com.potato.kingdoms.kingdom_wars.kingdom.Kingdom;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -75,6 +76,17 @@ public class RoadSavedData extends SavedData {
             this.roads.set(i, new Road(road.owner(), road.from(), road.to(), 0L));
         }
         this.setDirty();
+    }
+
+    public int transferRoads(Kingdom from, Kingdom to){
+        int count = 0;
+        for (Road road : getRoads()) {
+            if (road.owner().equals(from.name())) {
+                updateRoad(road.withOwner(to));
+                count++;
+            }
+        }
+        return count;
     }
 
 }
