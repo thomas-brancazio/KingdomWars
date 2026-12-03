@@ -1,16 +1,16 @@
-[30Nov2026 02:55:34.253] [main/INFO] [net.neoforged.fml.startup.Entrypoint/]: JVM Uptime at startup: 117ms
-[30Nov2026 02:55:34.263] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Starting FancyModLoader version 12.0.12 (CLIENT in DEV)
-[30Nov2026 02:55:34.264] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Game directory: C:\Users\thoma\IdeaProjects\Kingdom Wars\run
-[30Nov2026 02:55:34.310] [main/INFO] [net.neoforged.fml.loading.EarlyServiceDiscovery/]: Found 2 early service jars (out of 107) in 16ms
-[30Nov2026 02:55:34.311] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Loading FML Early Services:
-[30Nov2026 02:55:34.311] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]:  - C:/Users/thoma/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/12.0.12/8437387fd35033b1ea0d3fac7cc28ced4efdc6b/earlydisplay-12.0.12.jar
-[30Nov2026 02:55:34.312] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]:  - C:/Users/thoma/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/12.0.12/f097a25d6289aa0b289e7cdb6de83a5c8c72f77e/loader-12.0.12.jar
-[30Nov2026 02:55:34.315] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
-[30Nov2026 02:55:34.766] [main/INFO] [net.neoforged.fml.earlydisplay.render.backend.opengl.GlRenderer/]: GL info: NVIDIA GeForce RTX 5070/PCIe/SSE2 GL version 3.3.0 NVIDIA 616.92, NVIDIA Corporation
-[30Nov2026 02:55:34.808] [ForkJoinPool.commonPool-worker-8/INFO] [net.neoforged.fml.loading.moddiscovery.locators.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
-[30Nov2026 02:55:34.855] [ForkJoinPool.commonPool-worker-8/INFO] [net.neoforged.fml.loading.moddiscovery.locators.InDevFolderLocator/CORE]: Got mod coordinates kingdom_wars%%C:\Users\thoma\IdeaProjects\Kingdom Wars\build\classes\java\main;kingdom_wars%%C:\Users\thoma\IdeaProjects\Kingdom Wars\build\resources\main from env
-[30Nov2026 02:55:34.984] [ForkJoinPool.commonPool-worker-8/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
-[30Nov2026 02:55:34.986] [ForkJoinPool.commonPool-worker-8/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+[03Dec2026 00:05:22.226] [main/INFO] [net.neoforged.fml.startup.Entrypoint/]: JVM Uptime at startup: 141ms
+[03Dec2026 00:05:22.237] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Starting FancyModLoader version 12.0.12 (CLIENT in DEV)
+[03Dec2026 00:05:22.237] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Game directory: C:\Users\thoma\IdeaProjects\Kingdom Wars\run
+[03Dec2026 00:05:22.285] [main/INFO] [net.neoforged.fml.loading.EarlyServiceDiscovery/]: Found 2 early service jars (out of 107) in 16ms
+[03Dec2026 00:05:22.285] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Loading FML Early Services:
+[03Dec2026 00:05:22.285] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]:  - C:/Users/thoma/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/12.0.12/8437387fd35033b1ea0d3fac7cc28ced4efdc6b/earlydisplay-12.0.12.jar
+[03Dec2026 00:05:22.287] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]:  - C:/Users/thoma/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/12.0.12/f097a25d6289aa0b289e7cdb6de83a5c8c72f77e/loader-12.0.12.jar
+[03Dec2026 00:05:22.291] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[03Dec2026 00:05:22.749] [main/INFO] [net.neoforged.fml.earlydisplay.render.backend.opengl.GlRenderer/]: GL info: NVIDIA GeForce RTX 5070/PCIe/SSE2 GL version 3.3.0 NVIDIA 616.92, NVIDIA Corporation
+[03Dec2026 00:05:22.793] [ForkJoinPool.commonPool-worker-6/INFO] [net.neoforged.fml.loading.moddiscovery.locators.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[03Dec2026 00:05:22.840] [ForkJoinPool.commonPool-worker-6/INFO] [net.neoforged.fml.loading.moddiscovery.locators.InDevFolderLocator/CORE]: Got mod coordinates kingdom_wars%%C:\Users\thoma\IdeaProjects\Kingdom Wars\build\classes\java\main;kingdom_wars%%C:\Users\thoma\IdeaProjects\Kingdom Wars\build\resources\main from env
+[03Dec2026 00:05:22.972] [ForkJoinPool.commonPool-worker-6/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[03Dec2026 00:05:22.973] [ForkJoinPool.commonPool-worker-6/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
      Mod List:
 		Name Version (Mod Id)
 
@@ -18,55 +18,237 @@
 		Kingdom Wars 1.0-SNAPSHOT (kingdom_wars)
 		Minecraft 26.3 (minecraft)
 		NeoForge 26.3.0.100 (neoforge)
-[30Nov2026 02:55:35.230] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/thoma/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/5f66cc9f59b8efaa942155a3d5a30599bf6640dd/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=FML Env=CLIENT
-[30Nov2026 02:55:35.249] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Loading FML Plugins:
-[30Nov2026 02:55:35.249] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]:  - C:/Users/thoma/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.100/e3a86368b5e33be6a0356ef36a0005c1413993e1/neoforge-26.3.0.100-universal.jar > net.neoforged.neoforge-coremods-26.3.0.100.jar
-[30Nov2026 02:55:35.312] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Building game content classloader:
+[03Dec2026 00:05:23.178] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/thoma/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/5f66cc9f59b8efaa942155a3d5a30599bf6640dd/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=FML Env=CLIENT
+[03Dec2026 00:05:23.197] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Loading FML Plugins:
+[03Dec2026 00:05:23.198] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]:  - C:/Users/thoma/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.100/e3a86368b5e33be6a0356ef36a0005c1413993e1/neoforge-26.3.0.100-universal.jar > net.neoforged.neoforge-coremods-26.3.0.100.jar
+[03Dec2026 00:05:23.267] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Building game content classloader:
  - geckolib (jar(C:/Users/thoma/.gradle/caches/modules-2/files-2.1/com.geckolib/geckolib-neoforge-26.3/5.5.7/24d1aa6c02afa779558165d0529b1f21a03e1cf7/geckolib-neoforge-26.3-5.5.7.jar))
  - kingdom_wars (composite(folder(C:/Users/thoma/IdeaProjects/Kingdom Wars/build/classes/java/main), folder(C:/Users/thoma/IdeaProjects/Kingdom Wars/build/resources/main)))
  - minecraft (composite(filtered(jar(C:/Users/thoma/IdeaProjects/Kingdom Wars/build/moddev/artifacts/minecraft-patched-26.3.0.100.jar)), filtered(jar(C:/Users/thoma/IdeaProjects/Kingdom Wars/build/moddev/artifacts/minecraft-patched-26.3.0.100.jar))))
  - mixinextras.neoforge (jar(C:/Users/thoma/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.100/e3a86368b5e33be6a0356ef36a0005c1413993e1/neoforge-26.3.0.100-universal.jar > mixinextras-neoforge-0.5.5.jar))
  - neoforge (composite(filtered(jar(C:/Users/thoma/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.100/e3a86368b5e33be6a0356ef36a0005c1413993e1/neoforge-26.3.0.100-universal.jar))))
  - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
-[30Nov2026 02:55:35.319] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Built game content classloader in 12ms
-[30Nov2026 02:55:36.230] [Datafixer Bootstrap #0/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 310 Datafixer optimizations took 160 milliseconds
-[30Nov2026 02:55:36.476] [pool-9-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
-[30Nov2026 02:55:38.789] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[30Nov2026 02:55:38.790] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
-[30Nov2026 02:55:38.792] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[30Nov2026 02:55:38.792] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[30Nov2026 02:55:38.793] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[30Nov2026 02:55:38.794] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [time, set, time] and [time, set, timemarker] with inputs: [0, 0s, 0d, 0t]
-[30Nov2026 02:55:38.795] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [time, set, timemarker] and [time, set, time] with inputs: [012]
-[30Nov2026 02:55:38.795] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [time, of, clock, set, time] and [time, of, clock, set, timemarker] with inputs: [0, 0s, 0d, 0t]
-[30Nov2026 02:55:38.796] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [time, of, clock, set, timemarker] and [time, of, clock, set, time] with inputs: [012]
-[30Nov2026 02:55:38.835] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.3.0.100, for MC 26.3
-[30Nov2026 02:55:39.189] [Render thread/INFO] [com.mojang.authlib.services.MinecraftServicesDiscoveryService/]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
-[30Nov2026 02:55:39.203] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
-[30Nov2026 02:55:39.255] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.4.3+4
-[30Nov2026 02:55:39.419] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics backend OpenGL, using drivers: 3.3.0 NVIDIA 616.92
-[30Nov2026 02:55:39.419] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device: NVIDIA GeForce RTX 5070/PCIe/SSE2 (NVIDIA Corporation)
-[30Nov2026 02:55:39.419] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device extensions: GL_ARB_multi_draw_indirect, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
-[30Nov2026 02:55:39.441] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: Created window using SDL video driver: windows
-[30Nov2026 02:55:40.017] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.VersionChecker/]: No mods enabled for version check
-[30Nov2026 02:55:40.018] [modloading-worker-0/INFO] [com.potato.kingdoms.kingdom_wars.Kingdom_wars/]: Kingdom Wars is loading
-[30Nov2026 02:55:40.061] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod_resources, mod/geckolib, mod/neoforge, mod/kingdom_wars
-[30Nov2026 02:55:40.160] [resourceLoad/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
-[30Nov2026 02:55:40.204] [resourceLoad/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
-[30Nov2026 02:55:40.224] [resourceLoad/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
-[30Nov2026 02:55:41.086] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device OpenAL Soft on Speakers (Realtek(R) Audio)
-[30Nov2026 02:55:41.089] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
-[30Nov2026 02:55:41.089] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
-[30Nov2026 02:55:41.102] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
-[30Nov2026 02:55:41.103] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
-[30Nov2026 02:55:41.104] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
-[30Nov2026 02:55:41.106] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
-[30Nov2026 02:55:41.107] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
-[30Nov2026 02:55:41.108] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
-[30Nov2026 02:55:41.164] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
-[30Nov2026 02:55:41.190] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
-[30Nov2026 02:55:41.199] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
-[30Nov2026 02:55:41.203] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
-[30Nov2026 02:55:41.204] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
-[30Nov2026 02:55:41.274] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
-[30Nov2026 02:55:41.313] [Render thread/INFO] [GeckoLib/]: Loaded 5 models and 5 animations from resources
+[03Dec2026 00:05:23.277] [main/INFO] [net.neoforged.fml.loading.FMLLoader/]: Built game content classloader in 17ms
+[03Dec2026 00:05:24.163] [Datafixer Bootstrap #0/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 310 Datafixer optimizations took 170 milliseconds
+[03Dec2026 00:05:24.479] [pool-9-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[03Dec2026 00:05:27.350] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[03Dec2026 00:05:27.352] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[03Dec2026 00:05:27.354] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[03Dec2026 00:05:27.354] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[03Dec2026 00:05:27.354] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[03Dec2026 00:05:27.355] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [time, set, time] and [time, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[03Dec2026 00:05:27.355] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [time, set, timemarker] and [time, set, time] with inputs: [012]
+[03Dec2026 00:05:27.357] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [time, of, clock, set, time] and [time, of, clock, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[03Dec2026 00:05:27.358] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [time, of, clock, set, timemarker] and [time, of, clock, set, time] with inputs: [012]
+[03Dec2026 00:05:27.404] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.3.0.100, for MC 26.3
+[03Dec2026 00:05:27.848] [Render thread/INFO] [com.mojang.authlib.services.MinecraftServicesDiscoveryService/]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[03Dec2026 00:05:27.865] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[03Dec2026 00:05:27.939] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.4.3+4
+[03Dec2026 00:05:28.146] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics backend OpenGL, using drivers: 3.3.0 NVIDIA 616.92
+[03Dec2026 00:05:28.147] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device: NVIDIA GeForce RTX 5070/PCIe/SSE2 (NVIDIA Corporation)
+[03Dec2026 00:05:28.147] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device extensions: GL_ARB_multi_draw_indirect, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+[03Dec2026 00:05:28.173] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: Created window using SDL video driver: windows
+[03Dec2026 00:05:28.894] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.VersionChecker/]: No mods enabled for version check
+[03Dec2026 00:05:28.895] [modloading-worker-0/INFO] [com.potato.kingdoms.kingdom_wars.Kingdom_wars/]: Kingdom Wars is loading
+[03Dec2026 00:05:28.950] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod_resources, mod/geckolib, mod/neoforge, mod/kingdom_wars
+[03Dec2026 00:05:29.059] [resourceLoad/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
+[03Dec2026 00:05:29.079] [resourceLoad/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
+[03Dec2026 00:05:29.085] [resourceLoad/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
+[03Dec2026 00:05:30.036] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device OpenAL Soft on Speakers (Realtek(R) Audio)
+[03Dec2026 00:05:30.038] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
+[03Dec2026 00:05:30.038] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[03Dec2026 00:05:30.054] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[03Dec2026 00:05:30.055] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[03Dec2026 00:05:30.057] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[03Dec2026 00:05:30.059] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[03Dec2026 00:05:30.060] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[03Dec2026 00:05:30.063] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[03Dec2026 00:05:30.124] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[03Dec2026 00:05:30.152] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[03Dec2026 00:05:30.162] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[03Dec2026 00:05:30.166] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[03Dec2026 00:05:30.167] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[03Dec2026 00:05:30.227] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
+[03Dec2026 00:05:30.265] [Render thread/INFO] [GeckoLib/]: Loaded 5 models and 5 animations from resources
+[03Dec2026 00:06:41.661] [Worker-Main-28/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[03Dec2026 00:06:41.743] [Render thread/INFO] [net.neoforged.neoforge.common.crafting.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[03Dec2026 00:06:41.835] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 26.3
+[03Dec2026 00:06:41.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[03Dec2026 00:06:42.202] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 0 persistent chunks...
+[03Dec2026 00:06:42.213] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03Dec2026 00:06:42.225] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03Dec2026 00:06:42.230] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03Dec2026 00:06:42.248] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[03Dec2026 00:06:42.514] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 49 chunks for player spawn...
+[03Dec2026 00:06:42.515] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[03Dec2026 00:06:42.832] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[03Dec2026 00:06:42.899] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Time elapsed: 698 ms
+[03Dec2026 00:06:43.079] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:2b45ad72] logged in with entity id 71 at (-162.18401438010056, 63.0, 20.897440113713547)
+[03Dec2026 00:06:43.115] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev joined the game
+[03Dec2026 00:06:43.199] [Render thread/WARN] [net.minecraft.client.multiplayer.ClientPacketListener/]: Ignoring chat session from Dev due to missing Services public key
+[03Dec2026 00:06:43.216] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 16, from 10
+[03Dec2026 00:06:43.219] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
+[03Dec2026 00:06:43.253] [Render thread/WARN] [net.minecraft.client.renderer.ShaderManager/]: Requested post effect does not exist: minecraft:end_of_frame
+[03Dec2026 00:06:43.286] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[03Dec2026 00:06:43.291] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 113 advancements
+[03Dec2026 00:06:43.358] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[03Dec2026 00:06:43.471] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 64.
+[03Dec2026 00:06:43.472] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 16.
+[03Dec2026 00:06:43.546] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[03Dec2026 00:06:43.547] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[03Dec2026 00:06:43.651] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[03Dec2026 00:06:43.770] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[03Dec2026 00:06:43.806] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[03Dec2026 00:06:43.826] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[03Dec2026 00:06:43.879] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 256 reached during a single frame. New capacity will be 512.
+[03Dec2026 00:06:44.132] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[03Dec2026 00:06:44.275] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 512 reached during a single frame. New capacity will be 1024.
+[03Dec2026 00:06:44.413] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 256 reached during a single frame. New capacity will be 512.
+[03Dec2026 00:06:45.100] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 1024 reached during a single frame. New capacity will be 2048.
+[03Dec2026 00:06:45.254] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 512 reached during a single frame. New capacity will be 1024.
+[03Dec2026 00:06:52.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: [Dev: Bandits will settle at -15, -808 once that area is loaded.]
+[03Dec2026 00:06:52.412] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bandits will settle at -15, -808 once that area is loaded.
+[03Dec2026 00:06:54.665] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: [Dev: Set own game mode to Spectator Mode]
+[03Dec2026 00:06:54.669] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[03Dec2026 00:07:01.117] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 2048 reached during a single frame. New capacity will be 4096.
+[03Dec2026 00:07:01.758] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 1024 reached during a single frame. New capacity will be 2048.
+[03Dec2026 00:07:09.418] [Server thread/INFO] [com.potato.kingdoms.kingdom_wars.Kingdom_wars/]: Fort site at -210, -855 was unsuitable, cancelled.
+[03Dec2026 00:07:09.420] [Server thread/INFO] [com.potato.kingdoms.kingdom_wars.Kingdom_wars/]: Fort site at -262, -827 was unsuitable, cancelled.
+[03Dec2026 00:07:30.410] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🔨 Valoria has built Smithy (level 3)!
+[03Dec2026 00:07:30.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🏰 Eldoria is building a watchtower near 66, -654.
+[03Dec2026 00:07:30.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🏰 Thornwald is building a outpost near -375, 151.
+[03Dec2026 00:07:30.418] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🔨 Valoria has built Smithy (level 3)!
+[03Dec2026 00:07:30.418] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🏰 Eldoria is building a watchtower near 66, -654.
+[03Dec2026 00:07:30.420] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🏰 Thornwald is building a outpost near -375, 151.
+[03Dec2026 00:07:31.405] [Server thread/INFO] [com.potato.kingdoms.kingdom_wars.Kingdom_wars/]: Fort site at 66, -654 was unsuitable, cancelled.
+[03Dec2026 00:07:53.990] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 2048 reached during a single frame. New capacity will be 4096.
+[03Dec2026 00:07:54.028] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 4096 reached during a single frame. New capacity will be 8192.
+[03Dec2026 00:08:16.448] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[03Dec2026 00:08:16.468] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03Dec2026 00:08:16.487] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03Dec2026 00:08:16.487] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03Dec2026 00:08:16.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[03Dec2026 00:08:16.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[03Dec2026 00:08:16.932] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[03Dec2026 00:08:16.932] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev left the game
+[03Dec2026 00:08:16.945] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[03Dec2026 00:08:16.945] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[03Dec2026 00:08:16.991] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03Dec2026 00:08:17.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03Dec2026 00:08:17.086] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03Dec2026 00:08:18.576] [Render thread/WARN] [net.minecraft.server.MinecraftServer/]: Missing data pack tests
+[03Dec2026 00:08:18.964] [Worker-Main-28/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[03Dec2026 00:08:19.032] [Render thread/INFO] [net.neoforged.neoforge.common.crafting.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[03Dec2026 00:08:20.257] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 26.3
+[03Dec2026 00:08:20.257] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[03Dec2026 00:08:20.375] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Selecting global world spawn...
+[03Dec2026 00:08:20.722] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 0 persistent chunks...
+[03Dec2026 00:08:20.722] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[03Dec2026 00:08:20.722] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03Dec2026 00:08:20.733] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03Dec2026 00:08:20.739] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03Dec2026 00:08:20.761] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[03Dec2026 00:08:21.013] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 48 chunks for player spawn...
+[03Dec2026 00:08:21.014] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[03Dec2026 00:08:21.412] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 34%
+[03Dec2026 00:08:21.612] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Time elapsed: 1237 ms
+[03Dec2026 00:08:21.669] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:778567d0] logged in with entity id 3796 at (1.5, 66.0, 9.5)
+[03Dec2026 00:08:21.678] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev joined the game
+[03Dec2026 00:08:21.698] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 16, from 10
+[03Dec2026 00:08:21.700] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
+[03Dec2026 00:08:21.708] [Render thread/WARN] [net.minecraft.client.multiplayer.ClientPacketListener/]: Ignoring chat session from Dev due to missing Services public key
+[03Dec2026 00:08:21.709] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[03Dec2026 00:08:36.622] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: The Kingdom of Valoria has risen at -457, 185, ruling 3 villages!
+[03Dec2026 00:08:36.631] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The Kingdom of Valoria has risen at -457, 185, ruling 3 villages!
+[03Dec2026 00:08:40.622] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: The village at -568, 24 swears loyalty to Valoria.
+[03Dec2026 00:08:40.626] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The village at -568, 24 swears loyalty to Valoria.
+[03Dec2026 00:08:44.621] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: The village at -616, -152 swears loyalty to Valoria.
+[03Dec2026 00:08:44.630] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The village at -616, -152 swears loyalty to Valoria.
+[03Dec2026 00:09:03.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: [Dev: Set own game mode to Spectator Mode]
+[03Dec2026 00:09:03.370] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[03Dec2026 00:09:10.630] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: The Kingdom of Thornwald has risen at -535, -377, ruling 1 villages!
+[03Dec2026 00:09:10.633] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The Kingdom of Thornwald has risen at -535, -377, ruling 1 villages!
+[03Dec2026 00:09:14.618] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: The village at -296, -472 swears loyalty to Thornwald.
+[03Dec2026 00:09:14.621] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The village at -296, -472 swears loyalty to Thornwald.
+[03Dec2026 00:09:21.619] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🛤 Valoria begins a road to the village at -328, 40.
+[03Dec2026 00:09:21.619] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🗡 Travelers whisper of bandits in the wilds near -395, 42.
+[03Dec2026 00:09:21.620] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🛤 Valoria begins a road to the village at -328, 40.
+[03Dec2026 00:09:21.621] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🗡 Travelers whisper of bandits in the wilds near -395, 42.
+[03Dec2026 00:09:50.712] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[03Dec2026 00:09:50.721] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03Dec2026 00:09:50.731] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03Dec2026 00:09:50.731] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03Dec2026 00:10:34.517] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🛤 Valoria begins a road to the village at -568, 24.
+[03Dec2026 00:10:34.526] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🛤 Valoria begins a road to the village at -568, 24.
+[03Dec2026 00:11:17.916] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: [Dev: Set own game mode to Creative Mode]
+[03Dec2026 00:11:17.918] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Creative Mode
+[03Dec2026 00:11:34.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🔨 Valoria has built Training Grounds (level 1)!
+[03Dec2026 00:11:34.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🛤 Valoria begins a road to the village at -228, 229.
+[03Dec2026 00:11:34.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🛤 Thornwald begins a road to the village at -296, -472.
+[03Dec2026 00:11:34.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🗡 Travelers whisper of bandits in the wilds near -250, 62.
+[03Dec2026 00:11:34.527] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🔨 Valoria has built Training Grounds (level 1)!
+[03Dec2026 00:11:34.527] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🛤 Valoria begins a road to the village at -228, 229.
+[03Dec2026 00:11:34.527] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🛤 Thornwald begins a road to the village at -296, -472.
+[03Dec2026 00:11:34.527] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🗡 Travelers whisper of bandits in the wilds near -250, 62.
+[03Dec2026 00:11:54.128] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 13 advancements
+[03Dec2026 00:11:54.236] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 24 advancements
+[03Dec2026 00:12:09.276] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: [Dev: Set own game mode to Spectator Mode]
+[03Dec2026 00:12:09.277] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Spectator Mode
+[03Dec2026 00:12:34.516] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🛤 Valoria begins a road to the village at -616, -152.
+[03Dec2026 00:12:34.516] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🛤 Thornwald begins a road to the village at -215, -154.
+[03Dec2026 00:12:34.530] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🛤 Valoria begins a road to the village at -616, -152.
+[03Dec2026 00:12:34.530] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🛤 Thornwald begins a road to the village at -215, -154.
+[03Dec2026 00:13:11.822] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: [Dev: Bandits will settle at -229, -372 once that area is loaded.]
+[03Dec2026 00:13:11.823] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bandits will settle at -229, -372 once that area is loaded.
+[03Dec2026 00:13:34.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🔨 Valoria has built Smithy (level 1)!
+[03Dec2026 00:13:34.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🛤 Valoria begins a road to the village at -280, -152.
+[03Dec2026 00:13:34.526] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🔨 Valoria has built Smithy (level 1)!
+[03Dec2026 00:13:34.527] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🛤 Valoria begins a road to the village at -280, -152.
+[03Dec2026 00:13:39.546] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: [Dev: Bandits will settle at -428, -485 once that area is loaded.]
+[03Dec2026 00:13:39.547] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bandits will settle at -428, -485 once that area is loaded.
+[03Dec2026 00:14:08.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: [Dev: Set own game mode to Creative Mode]
+[03Dec2026 00:14:08.802] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Creative Mode
+[03Dec2026 00:14:30.762] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[03Dec2026 00:14:34.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🔨 Valoria has built Stone Walls (level 1)!
+[03Dec2026 00:14:34.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🗡 Travelers whisper of bandits in the wilds near -226, -362.
+[03Dec2026 00:14:34.523] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🔨 Valoria has built Stone Walls (level 1)!
+[03Dec2026 00:14:34.523] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🗡 Travelers whisper of bandits in the wilds near -226, -362.
+[03Dec2026 00:15:11.412] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[03Dec2026 00:15:23.671] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 26 advancements
+[03Dec2026 00:15:29.913] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[03Dec2026 00:15:54.279] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Time marker minecraft:nigth does not exist for clock minecraft:overworld
+[03Dec2026 00:15:57.344] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: [Dev: Set minecraft:overworld to time marker minecraft:night]
+[03Dec2026 00:15:57.345] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set minecraft:overworld to time marker minecraft:night
+[03Dec2026 00:15:59.936] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: [Dev: Set own game mode to Survival Mode]
+[03Dec2026 00:15:59.937] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[03Dec2026 00:16:19.262] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[03Dec2026 00:16:34.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🔨 Valoria has built Stone Walls (level 2)!
+[03Dec2026 00:16:34.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🔨 Thornwald has built Training Grounds (level 1)!
+[03Dec2026 00:16:34.520] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🔨 Valoria has built Stone Walls (level 2)!
+[03Dec2026 00:16:34.520] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🔨 Thornwald has built Training Grounds (level 1)!
+[03Dec2026 00:16:34.773] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 34 advancements
+[03Dec2026 00:17:01.613] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[03Dec2026 00:17:26.713] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[03Dec2026 00:17:34.519] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 🏰 Valoria is building a watchtower near -543, 81.
+[03Dec2026 00:17:34.524] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🏰 Valoria is building a watchtower near -543, 81.
+[03Dec2026 00:17:37.614] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[03Dec2026 00:17:51.913] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[03Dec2026 00:17:52.868] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev was slain by Bandit
+[03Dec2026 00:17:52.880] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev was slain by Bandit
+[03Dec2026 00:17:52.928] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 73 advancements
+[03Dec2026 00:17:59.263] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[03Dec2026 00:17:59.275] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03Dec2026 00:17:59.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03Dec2026 00:17:59.289] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03Dec2026 00:17:59.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[03Dec2026 00:17:59.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[03Dec2026 00:17:59.722] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[03Dec2026 00:17:59.722] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev left the game
+[03Dec2026 00:17:59.731] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[03Dec2026 00:17:59.731] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[03Dec2026 00:17:59.832] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03Dec2026 00:18:00.242] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03Dec2026 00:18:00.246] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03Dec2026 00:18:00.656] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[03Dec2026 00:18:00.733] [Render thread/INFO] [net.neoforged.fml.loading.FMLLoader/]: Closing FML Loader 59a6567f
+[03Dec2026 00:18:00.733] [Render thread/INFO] [net.neoforged.fml.ModLoader/]: Clearing ModLoader

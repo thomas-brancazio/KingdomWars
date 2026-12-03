@@ -1,8 +1,8 @@
 package com.potato.kingdoms.kingdom_wars.kingdom.fort;
 
 public enum FortType {
-    WATCHTOWER("watchtower", 9, 40, 0, 2, 96),
-    OUTPOST("outpost", 15, 80, 3, 1, 64);
+    WATCHTOWER("watchtower", 9, 40, 0, 4, 96),
+    OUTPOST("outpost", 15, 80, 8, 3, 64);
 
     private final String file;
     private final int size;

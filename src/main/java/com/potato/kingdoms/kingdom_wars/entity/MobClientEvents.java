@@ -20,5 +20,8 @@ public class MobClientEvents {
                 context -> new KingdomSoldierRenderer<>(context, "kingdom_subject"));
         event.registerEntityRenderer(ModEntities.KINGDOM_KNIGHT.get(),
                 context -> new KingdomSoldierRenderer<>(context, "kingdom_knight"));
+        event.registerEntityRenderer(ModEntities.BANDIT.get(), context -> new KingdomSoldierRenderer<>(context, new BanditModel("kingdom_soldier")));
+        event.registerEntityRenderer(ModEntities.BANDIT_ARCHER.get(), context -> new KingdomSoldierRenderer<>(context, new BanditModel("kingdom_archer")));
+        event.registerEntityRenderer(ModEntities.BANDIT_CHIEF.get(), context -> new KingdomSoldierRenderer<>(context, new BanditModel("kingdom_soldier")));
     }
 }

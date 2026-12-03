@@ -1,148 +1,253 @@
 {
   "minecraft:adventure/adventuring_time": {
     "criteria": {
-      "minecraft:forest": "2026-11-30 02:28:01 -0500",
-      "minecraft:taiga": "2026-11-30 02:28:32 -0500",
-      "minecraft:river": "2026-11-30 02:28:37 -0500",
-      "minecraft:plains": "2026-11-30 02:28:25 -0500"
+      "minecraft:forest": "2026-11-30 19:55:10 -0500",
+      "minecraft:taiga": "2026-11-30 19:54:56 -0500",
+      "minecraft:sunflower_plains": "2026-11-30 19:55:24 -0500",
+      "minecraft:river": "2026-11-30 19:55:08 -0500",
+      "minecraft:birch_forest": "2026-11-30 19:57:21 -0500",
+      "minecraft:savanna": "2026-11-30 20:01:06 -0500",
+      "minecraft:plains": "2026-11-30 19:55:23 -0500"
     },
     "done": false
   },
+  "minecraft:recipes/building_blocks/chiseled_stone_bricks": {
+    "criteria": {
+      "has_tag": "2026-11-30 20:16:09 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/chiseled_stone_bricks_from_stone_bricks_stonecutting": {
+    "criteria": {
+      "has_stone_bricks": "2026-11-30 20:16:09 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/cobblestone_slab": {
+    "criteria": {
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/cobblestone_slab_from_cobblestone_stonecutting": {
+    "criteria": {
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/cobblestone_stairs": {
+    "criteria": {
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/cobblestone_stairs_from_cobblestone_stonecutting": {
+    "criteria": {
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/cracked_stone_bricks": {
+    "criteria": {
+      "has_stone_bricks": "2026-11-30 20:16:09 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/spruce_planks": {
+    "criteria": {
+      "has_logs": "2026-11-30 20:16:26 -0500"
+    },
+    "done": true
+  },
   "minecraft:recipes/building_blocks/spruce_slab": {
     "criteria": {
-      "has_planks": "2026-11-30 02:36:23 -0500"
+      "has_planks": "2026-11-30 20:16:21 -0500"
     },
     "done": true
   },
   "minecraft:recipes/building_blocks/spruce_stairs": {
     "criteria": {
-      "has_planks": "2026-11-30 02:36:23 -0500"
+      "has_planks": "2026-11-30 20:16:21 -0500"
     },
     "done": true
   },
-  "minecraft:recipes/combat/wooden_spear": {
+  "minecraft:recipes/building_blocks/spruce_wood": {
     "criteria": {
-      "has_stick": "2026-11-30 02:37:39 -0500"
+      "has_log": "2026-11-30 20:16:26 -0500"
     },
     "done": true
   },
-  "minecraft:recipes/combat/wooden_sword": {
+  "minecraft:recipes/building_blocks/stone": {
     "criteria": {
-      "has_stick": "2026-11-30 02:37:39 -0500"
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/stone_brick_slab": {
+    "criteria": {
+      "has_stone_bricks": "2026-11-30 20:16:09 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/stone_brick_slab_from_stone_bricks_stonecutting": {
+    "criteria": {
+      "has_stone_bricks": "2026-11-30 20:16:09 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/stone_brick_stairs": {
+    "criteria": {
+      "has_stone_bricks": "2026-11-30 20:16:09 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/stone_brick_stairs_from_stone_bricks_stonecutting": {
+    "criteria": {
+      "has_stone_bricks": "2026-11-30 20:16:09 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/combat/stone_spear": {
+    "criteria": {
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/combat/stone_sword": {
+    "criteria": {
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
     },
     "done": true
   },
   "minecraft:recipes/decorations/barrel": {
     "criteria": {
-      "has_planks": "2026-11-30 02:36:23 -0500"
+      "has_planks": "2026-11-30 20:16:21 -0500"
     },
     "done": true
   },
-  "minecraft:recipes/decorations/campfire": {
+  "minecraft:recipes/decorations/cobblestone_wall": {
     "criteria": {
-      "has_stick": "2026-11-30 02:37:39 -0500"
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/cobblestone_wall_from_cobblestone_stonecutting": {
+    "criteria": {
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
     },
     "done": true
   },
   "minecraft:recipes/decorations/crafting_table": {
     "criteria": {
-      "unlock_right_away": "2026-11-30 02:28:00 -0500"
+      "unlock_right_away": "2026-11-30 19:54:55 -0500"
     },
     "done": true
   },
-  "minecraft:recipes/decorations/ladder": {
+  "minecraft:recipes/decorations/furnace": {
     "criteria": {
-      "has_stick": "2026-11-30 02:37:39 -0500"
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
     },
     "done": true
   },
   "minecraft:recipes/decorations/spruce_fence": {
     "criteria": {
-      "has_planks": "2026-11-30 02:36:23 -0500"
+      "has_planks": "2026-11-30 20:16:21 -0500"
     },
     "done": true
   },
   "minecraft:recipes/decorations/spruce_sign": {
     "criteria": {
-      "has_planks": "2026-11-30 02:36:23 -0500"
+      "has_planks": "2026-11-30 20:16:21 -0500"
     },
     "done": true
   },
-  "minecraft:recipes/food/suspicious_stew_from_poppy": {
+  "minecraft:recipes/decorations/stone_brick_wall": {
     "criteria": {
-      "has_poppy": "2026-11-30 02:30:49 -0500"
+      "has_stone_bricks": "2026-11-30 20:16:09 -0500"
     },
     "done": true
   },
-  "minecraft:recipes/misc/bone_meal": {
+  "minecraft:recipes/decorations/stone_brick_wall_from_stone_bricks_stonecutting": {
     "criteria": {
-      "has_bone": "2026-11-30 02:41:22 -0500"
+      "has_stone_bricks": "2026-11-30 20:16:09 -0500"
     },
     "done": true
   },
-  "minecraft:recipes/misc/red_dye_from_poppy": {
+  "minecraft:recipes/misc/charcoal": {
     "criteria": {
-      "has_poppy": "2026-11-30 02:30:49 -0500"
+      "has_log": "2026-11-30 20:16:26 -0500"
     },
     "done": true
   },
   "minecraft:recipes/misc/stick": {
     "criteria": {
-      "has_planks": "2026-11-30 02:36:23 -0500"
+      "has_planks": "2026-11-30 20:16:21 -0500"
+    },
+    "done": true
+  },
+  "minecraft:recipes/redstone/lever": {
+    "criteria": {
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
     },
     "done": true
   },
   "minecraft:recipes/redstone/spruce_button": {
     "criteria": {
-      "has_planks": "2026-11-30 02:36:23 -0500"
+      "has_planks": "2026-11-30 20:16:21 -0500"
     },
     "done": true
   },
   "minecraft:recipes/redstone/spruce_door": {
     "criteria": {
-      "has_planks": "2026-11-30 02:36:23 -0500"
+      "has_planks": "2026-11-30 20:16:21 -0500"
     },
     "done": true
   },
   "minecraft:recipes/redstone/spruce_fence_gate": {
     "criteria": {
-      "has_planks": "2026-11-30 02:36:23 -0500"
+      "has_planks": "2026-11-30 20:16:21 -0500"
     },
     "done": true
   },
   "minecraft:recipes/redstone/spruce_pressure_plate": {
     "criteria": {
-      "has_planks": "2026-11-30 02:36:23 -0500"
+      "has_planks": "2026-11-30 20:16:21 -0500"
     },
     "done": true
   },
   "minecraft:recipes/redstone/spruce_trapdoor": {
     "criteria": {
-      "has_planks": "2026-11-30 02:36:23 -0500"
+      "has_planks": "2026-11-30 20:16:21 -0500"
     },
     "done": true
   },
-  "minecraft:recipes/tools/wooden_axe": {
+  "minecraft:recipes/tools/stone_axe": {
     "criteria": {
-      "has_stick": "2026-11-30 02:37:39 -0500"
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
     },
     "done": true
   },
-  "minecraft:recipes/tools/wooden_hoe": {
+  "minecraft:recipes/tools/stone_hoe": {
     "criteria": {
-      "has_stick": "2026-11-30 02:37:39 -0500"
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
     },
     "done": true
   },
-  "minecraft:recipes/tools/wooden_pickaxe": {
+  "minecraft:recipes/tools/stone_pickaxe": {
     "criteria": {
-      "has_stick": "2026-11-30 02:37:39 -0500"
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
     },
     "done": true
   },
-  "minecraft:recipes/tools/wooden_shovel": {
+  "minecraft:recipes/tools/stone_shovel": {
     "criteria": {
-      "has_stick": "2026-11-30 02:37:39 -0500"
+      "has_cobblestone": "2026-11-30 20:16:05 -0500"
+    },
+    "done": true
+  },
+  "minecraft:story/mine_stone": {
+    "criteria": {
+      "get_stone": "2026-11-30 20:16:05 -0500"
     },
     "done": true
   },

@@ -14,5 +14,8 @@ public class MobEntityEvents {
         event.put(ModEntities.KINGDOM_ARCHER.get(), KingdomArcherEntity.createArcherAttributes().build());
         event.put(ModEntities.KINGDOM_SUBJECT.get(), KingdomSubjectEntity.createSubjectAttributes().build());
         event.put(ModEntities.KINGDOM_KNIGHT.get(), KingdomKnightEntity.createKnightAttributes().build());
+        event.put(ModEntities.BANDIT.get(), BanditEntity.createAttributes().build());
+        event.put(ModEntities.BANDIT_ARCHER.get(), KingdomSoldierEntity.createAttributes().build());
+        event.put(ModEntities.BANDIT_CHIEF.get(), BanditChiefEntity.createAttributes().build());
     }
 }

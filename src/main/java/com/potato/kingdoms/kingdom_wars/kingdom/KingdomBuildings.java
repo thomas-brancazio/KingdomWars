@@ -7,6 +7,7 @@ import com.potato.kingdoms.kingdom_wars.entity.SubjectJob;
 import com.potato.kingdoms.kingdom_wars.kingdom.road.KingdomRoads;
 import com.potato.kingdoms.kingdom_wars.kingdom.road.Road;
 import com.potato.kingdoms.kingdom_wars.kingdom.road.RoadSavedData;
+import com.potato.kingdoms.kingdom_wars.kingdom.ruin.KingdomRuins;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -274,33 +275,36 @@ public class KingdomBuildings {
         String[] parts = workplace.split(":");
         Kingdom kingdom = Kingdom.fromName(parts[0]);
         Upgrade upgrade = Upgrade.fromName(parts[1]);
-        return upgrade != null && data.getCapital(kingdom) != null && data.getUpgradeBuilt(kingdom, upgrade) > 0;
+        return upgrade != null && data.getCapital(kingdom) != null && data.getUpgradeBuilt(kingdom, upgrade) > 0
+                && !KingdomRuins.isRuined(kingdom, upgrade);
     }
 
     private static void staffBuilding(ServerLevel level, KingdomSavedData data, Kingdom kingdom,
                                       Upgrade upgrade, BlockPos site){
         int built = data.getUpgradeBuilt(kingdom, upgrade);
 
+        // Nothing built, or nobody near enough for mobs to move? No staffing
         if(built == 0 || !level.isPositionEntityTicking(site)){
             return;
         }
 
         int standY = KingdomCamps.findGround(level, site.getX() - BUILDING_SIZE / 2, site.getZ() - BUILDING_SIZE / 2) + 1;
         BlockPos post = new BlockPos(site.getX(), standY, site.getZ());
-        boolean underAttack = KingdomWarfare.isUnderAttack(level, data, kingdom, site, 24);
+        boolean underAttack = KingdomWarfare.isUnderAttack(level, data, kingdom, post, 24);
         boolean hiredOne = false;
 
         for(WorkerRole role : WorkerRole.values()){
             String key = workplaceKey(kingdom, upgrade, role);
             int wanted = role.countAt(upgrade, built);
             List<KingdomSoldierEntity> present = level.getEntitiesOfClass(KingdomSoldierEntity.class,
-                    new AABB(site).inflate(24, 16, 24),
+                    new AABB(post).inflate(24, 16, 24),
                     worker -> worker.isAlive() && key.equals(worker.getWorkplace()));
 
             for(int i = wanted; i < present.size(); i++){
                 present.get(i).discard();
             }
 
+            // Too few, and it's safe? Hire one (one per check, so they arrive a few at a time)
             if(present.size() < wanted && !underAttack && !hiredOne){
                 hire(level, kingdom, role, key, post);
                 hiredOne = true;
@@ -528,6 +532,9 @@ public class KingdomBuildings {
 
     private static void tendBuilding(ServerLevel level, KingdomSavedData data, Kingdom kingdom, BlockPos throne,
                                      Upgrade upgrade, int side){
+        if (KingdomRuins.isRuined(kingdom, upgrade)) {
+            return;
+        }
         if(data.getUpgradeLevel(kingdom, upgrade) == 0 && data.getUpgradeBuilt(kingdom, upgrade) == 0){
             return;
         }
@@ -542,4 +549,5 @@ public class KingdomBuildings {
         staffBuilding(level, data, kingdom, upgrade, site);
 
     }
+
 }

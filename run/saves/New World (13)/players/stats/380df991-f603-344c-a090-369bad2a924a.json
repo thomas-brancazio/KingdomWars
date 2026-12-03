@@ -1,0 +1,47 @@
+{
+  "stats": {
+    "minecraft:mined": {
+      "minecraft:oak_leaves": 3,
+      "minecraft:spruce_fence": 2
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 256,
+      "minecraft:walk_one_cm": 4950,
+      "minecraft:leave_game": 1,
+      "minecraft:damage_taken": 240,
+      "minecraft:damage_dealt": 23,
+      "minecraft:play_time": 11294,
+      "minecraft:jump": 133,
+      "minecraft:time_since_death": 102,
+      "minecraft:sprint_one_cm": 23113,
+      "minecraft:open_chest": 1,
+      "minecraft:fall_one_cm": 3013,
+      "minecraft:total_world_time": 11561,
+      "minecraft:fly_one_cm": 1204700,
+      "minecraft:walk_on_water_one_cm": 1760,
+      "minecraft:sneak_time": 648,
+      "minecraft:climb_one_cm": 120,
+      "minecraft:deaths": 1
+    },
+    "minecraft:used": {
+      "minecraft:oak_stairs": 6,
+      "minecraft:spruce_fence": 2,
+      "minecraft:spruce_planks": 36,
+      "minecraft:lantern": 2
+    },
+    "minecraft:killed_by": {
+      "kingdom_wars:bandit": 1
+    },
+    "minecraft:picked_up": {
+      "minecraft:brown_mushroom": 1,
+      "minecraft:apple": 1,
+      "minecraft:leaf_litter": 17,
+      "minecraft:lantern": 2,
+      "minecraft:stick": 1,
+      "minecraft:spruce_fence": 2,
+      "minecraft:red_mushroom": 1,
+      "minecraft:oak_sapling": 4
+    }
+  },
+  "DataVersion": 5023
+}

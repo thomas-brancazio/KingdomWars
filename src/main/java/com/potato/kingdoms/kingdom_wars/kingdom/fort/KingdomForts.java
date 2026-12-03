@@ -66,7 +66,7 @@ import java.util.*;
 @EventBusSubscriber(modid = Kingdom_wars.MODID)
 public class KingdomForts {
     private static final int MAX_WATCHTOWERS = 3;
-    private static final int MAX_OUTPOSTS = 2;
+    private static final int MAX_OUTPOSTS = 3;
 
     private static final int GOLD_RESERVE = 100;
 
@@ -102,11 +102,16 @@ public class KingdomForts {
     private static final String FORT_TAG_PREFIX = "kingdom_wars.fort:";
 
     private static final int[][] WATCHTOWER_ARCHER_SPOTS = {{2, 12, 2}, {-2, 12, -2}};
-    private static final int[][] OUTPOST_SOLDIER_SPOTS = {{0, 0, 0}, {1, 0, 3}, {-2, 0, 4}};
-    private static final int[][] OUTPOST_ARCHER_SPOTS = {{4, 4, -4}};
+    private static final int[][] OUTPOST_SOLDIER_SPOTS = {{0, 0, 0}, {1, 0, 3}, {-2, 0, 4}, {2, 0, -1}};
+    private static final int[][] OUTPOST_ARCHER_SPOTS = {{4, 4, -4}, {3, 4, -5}, {5, 4, -5}};
 
     private static final Set<Long> BAD_SITES = new HashSet<>();
     private static final Set<String> SPOTTED = new HashSet<>();
+
+    private static final int TOWN_GUARDS = 4;
+    private static final double TOWN_RANGE = 48;
+    private static final String TOWN_TAG_PREFIX = "kingdom_wars.town:";
+    private static final int[][] TOWN_SPOTS = {{5, 5}, {-5, -5}, {5, -5}, {-5, 5}};
 
     public static void planForts(ServerLevel level, KingdomSavedData data){
         FortSavedData forts = FortSavedData.get(level);
@@ -299,7 +304,7 @@ public class KingdomForts {
             if (!fort.built()) {
                 build(level, data, forts, fort);
             } else {
-                postGuards(level, fort);
+                postGuards(level, data, fort);
             }
         }
     }
@@ -432,14 +437,18 @@ public class KingdomForts {
 
     // ===== GUARDS =====
 
-    private static void postGuards(ServerLevel level, Fort fort){
+    private static void postGuards(ServerLevel level, KingdomSavedData data, Fort fort){
         String tag = FORT_TAG_PREFIX + fort.pos();
         AABB area = new AABB(fort.center()).inflate(32, 24, 32);
         List<KingdomSoldierEntity> swordsmen = new ArrayList<>();
         List<KingdomSoldierEntity> archers = new ArrayList<>();
-        for (KingdomSoldierEntity guard : level.getEntitiesOfClass(KingdomSoldierEntity.class, area,
-                soldier -> soldier.isAlive() && soldier.entityTags().contains(tag))) {
-            if (guard instanceof KingdomArcherEntity) {
+        for(KingdomSoldierEntity guard : level.getEntitiesOfClass(KingdomSoldierEntity.class, area,
+                soldier -> soldier.isAlive() && soldier.entityTags().contains(tag))){
+            if(guard.getKingdom() != fort.ownerKingdom()){
+                guard.discard();
+                continue;
+            }
+            if(guard instanceof KingdomArcherEntity){
                 archers.add(guard);
             } else {
                 swordsmen.add(guard);
@@ -450,8 +459,14 @@ public class KingdomForts {
         int[][] soldierSpots = tower ? new int[0][] : OUTPOST_SOLDIER_SPOTS;
         int[][] archerSpots = tower ? WATCHTOWER_ARCHER_SPOTS : OUTPOST_ARCHER_SPOTS;
 
-        match(level, fort, tag, swordsmen, fort.soldiers(), ModEntities.KINGDOM_SOLDIER.get(), soldierSpots);
+        // An outpost sends some swordsmen to stand by in its village; the rest stay home
+        BlockPos town = townOf(data, fort);
+        int inTown = (town == null) ? 0 : Math.min(TOWN_GUARDS, fort.soldiers());
+
+        match(level, fort, tag, swordsmen, fort.soldiers() - inTown, ModEntities.KINGDOM_SOLDIER.get(), soldierSpots);
         match(level, fort, tag, archers, fort.archers(), ModEntities.KINGDOM_ARCHER.get(), archerSpots);
+        // And the ones in town
+        postTownGuards(level, fort, town, inTown);
     }
 
     private static void match(ServerLevel level, Fort fort, String tag, List<KingdomSoldierEntity> present,
@@ -502,9 +517,14 @@ public class KingdomForts {
 
     private static Fort fortOf(ServerLevel level, Entity guard){
         for(String tag : guard.entityTags()){
+            String number = null;
             if(tag.startsWith(FORT_TAG_PREFIX)){
-                long pos = Long.parseLong(tag.substring(FORT_TAG_PREFIX.length()));
-                return FortSavedData.get(level).getFort(pos);
+                number = tag.substring(FORT_TAG_PREFIX.length());
+            } else if(tag.startsWith(TOWN_TAG_PREFIX)){
+                number = tag.substring(TOWN_TAG_PREFIX.length());
+            }
+            if(number != null){
+                return FortSavedData.get(level).getFort(Long.parseLong(number));
             }
         }
         return null;
@@ -591,5 +611,61 @@ public class KingdomForts {
         return (chunkX << 32) | (chunkZ & 0xFFFFFFFFL);
     }
 
+    public static int maxOf(FortType type) {
+        return type == FortType.WATCHTOWER ? MAX_WATCHTOWERS : MAX_OUTPOSTS;
+    }
 
+    public static BlockPos townOf(KingdomSavedData data, Fort fort){
+        if(fort.fortType() != FortType.OUTPOST){
+            return null;
+        }
+        BlockPos best = null;
+        double bestDistance = TOWN_RANGE;
+        for(BlockPos village : data.getVillagesOf(fort.ownerKingdom())){
+            double distance = flatDistance(village, fort.pathEnd());
+            if(distance < bestDistance){
+                bestDistance = distance;
+                best = village;
+            }
+        }
+        return best;
+    }
+
+    private static void postTownGuards(ServerLevel level, Fort fort, BlockPos town, int wanted){
+        String tag = TOWN_TAG_PREFIX + fort.pos();
+        AABB area = new AABB(fort.pathEnd()).inflate(TOWN_RANGE + 32, 32, TOWN_RANGE + 32);
+        List<KingdomSoldierEntity> present = new ArrayList<>(level.getEntitiesOfClass(KingdomSoldierEntity.class, area,
+                soldier -> soldier.isAlive() && soldier.entityTags().contains(tag)));
+        present.removeIf(guard -> {
+            if(guard.getKingdom() != fort.ownerKingdom()){
+                guard.discard();
+                return true;
+            }
+            return false;
+        });
+        for(int i = wanted; i < present.size(); i++){
+            present.get(i).discard();
+        }
+        if(town == null || !level.hasChunkAt(town)){
+            return;
+        }
+
+        for(int i = present.size(); i < wanted; i++){
+            BlockPos spot = townSpot(level, town, i);
+            KingdomSoldierEntity guard = CastleKingdoms.spawnUnit(level, ModEntities.KINGDOM_SOLDIER.get(),
+                    fort.ownerKingdom(), spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
+            if(guard != null){
+                guard.addTag(GUARD_TAG);
+                guard.addTag(tag);
+                guard.setPersistenceRequired();
+            }
+        }
+    }
+
+    private static BlockPos townSpot(ServerLevel level, BlockPos town, int i){
+        int[] spot = TOWN_SPOTS[i % TOWN_SPOTS.length];
+        int x = town.getX() + spot[0];
+        int z = town.getZ() + spot[1];
+        return new BlockPos(x, KingdomCamps.findGround(level, x, z) + 1, z);
+    }
 }

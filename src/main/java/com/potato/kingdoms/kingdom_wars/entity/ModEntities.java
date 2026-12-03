@@ -43,6 +43,24 @@ public class ModEntities {
                             .sized(1.4f, 2.8f)
                             .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<BanditEntity>> BANDIT =
+            ENTITY_TYPES.register("bandit", id ->
+                    EntityType.Builder.of(BanditEntity::new, MobCategory.MONSTER)
+                            .sized(0.6f, 1.8f)
+                            .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BanditArcherEntity>> BANDIT_ARCHER =
+            ENTITY_TYPES.register("bandit_archer", id ->
+                    EntityType.Builder.of(BanditArcherEntity::new, MobCategory.MONSTER)
+                            .sized(0.6f, 1.8f)
+                            .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BanditChiefEntity>> BANDIT_CHIEF =
+            ENTITY_TYPES.register("bandit_chief", id ->
+                    EntityType.Builder.of(BanditChiefEntity::new, MobCategory.MONSTER)
+                            .sized(0.6f, 1.8f)
+                            .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+
     public static void register(IEventBus eventBus){
         ENTITY_TYPES.register(eventBus);
     }

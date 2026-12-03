@@ -10,9 +10,14 @@ import com.potato.kingdoms.kingdom_wars.kingdom.*;
 // Brigadier (Minecraft's command library): builds a command word like "kingdom"
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 // Minecraft: info about who ran the command, and where
+import com.potato.kingdoms.kingdom_wars.kingdom.bandit.Hideout;
+import com.potato.kingdoms.kingdom_wars.kingdom.bandit.HideoutSavedData;
+import com.potato.kingdoms.kingdom_wars.kingdom.bandit.KingdomBandits;
 import com.potato.kingdoms.kingdom_wars.kingdom.road.KingdomRoads;
 import com.potato.kingdoms.kingdom_wars.kingdom.road.Road;
 import com.potato.kingdoms.kingdom_wars.kingdom.road.RoadSavedData;
+import com.potato.kingdoms.kingdom_wars.kingdom.ruin.KingdomRuins;
+import com.potato.kingdoms.kingdom_wars.kingdom.ruin.RuinSavedData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 // Minecraft: helpers for building commands
@@ -44,6 +49,7 @@ import com.potato.kingdoms.kingdom_wars.kingdom.fort.Fort;
 import com.potato.kingdoms.kingdom_wars.kingdom.fort.FortSavedData;
 import com.potato.kingdoms.kingdom_wars.kingdom.fort.FortType;
 import com.potato.kingdoms.kingdom_wars.kingdom.fort.KingdomForts;
+import com.potato.kingdoms.kingdom_wars.kingdom.ruin.Ruin;
 
 
 @EventBusSubscriber(modid = Kingdom_wars.MODID)
@@ -143,6 +149,17 @@ public class ModCommands {
                 .then(buyUpgrade)
                 .then(buildRoads)
                 .then(buildFort)
+                .then(Commands.literal("hideouts")
+                        .executes(context -> showHideouts(context.getSource())))
+                .then(Commands.literal("buildhideout")
+                        .executes(context -> buildHideoutCommand(context.getSource())))
+                .then(Commands.literal("ambush")
+                        .executes(context -> ambushCommand(context.getSource())))
+                .then(Commands.literal("ruins")
+                        .executes(context -> showRuins(context.getSource())))
+                // "/kingdom burn": burn the nearest fort or building (for testing)
+                .then(Commands.literal("burn")
+                        .executes(context -> burnNearestCommand(context.getSource())))
                 .then(Commands.literal("forts")
                         .executes(context -> showForts(context.getSource())))
                 .then(Commands.literal("roads").executes(context -> showRoads(context.getSource())))
@@ -692,6 +709,73 @@ public class ModCommands {
                     + " guards " + (fort.soldiers() + fort.archers()) + "/" + (type.soldiers() + type.archers());
             source.sendSuccess(() -> Component.literal(line).withStyle(fort.ownerKingdom().getColor()), false);
         }
+        return 1;
+    }
+
+    private static int showRuins(CommandSourceStack source) {
+        ServerLevel level = source.getLevel();
+        List<Ruin> ruins = RuinSavedData.get(level).getRuins();
+        if (ruins.isEmpty()) {
+            source.sendSuccess(() -> Component.literal("No ruins."), false);
+            return 1;
+        }
+        for (Ruin ruin : ruins) {
+            long days = (level.getGameTime() - ruin.burnedAt()) / 24000L;
+            String line = ruin.ownerKingdom().getDisplayName() + " " + ruin.kind().toLowerCase() + " at "
+                    + ruin.center().getX() + ", " + ruin.center().getZ() + ", burned " + days + " days ago"
+                    + (ruin.repairing() ? " [rebuilding]" : ruin.scorched() ? "" : " [burned on paper]");
+            source.sendSuccess(() -> Component.literal(line).withStyle(ChatFormatting.GRAY), false);
+        }
+        return 1;
+    }
+
+    private static int burnNearestCommand(CommandSourceStack source) {
+        String burned = KingdomRuins.burnNearest(source.getLevel(), BlockPos.containing(source.getPosition()));
+        if (burned == null) {
+            source.sendFailure(Component.literal("No standing fort or building within 64 blocks."));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.literal("Burned the " + burned + "."), true);
+        return 1;
+    }
+
+    private static int showHideouts(CommandSourceStack source) {
+        List<Hideout> hideouts = HideoutSavedData.get(source.getLevel()).getHideouts();
+        if (hideouts.isEmpty()) {
+            source.sendSuccess(() -> Component.literal("No bandit hideouts."), false);
+            return 1;
+        }
+        for (Hideout hideout : hideouts) {
+            String line = "Hideout at " + hideout.center().getX() + ", " + hideout.center().getZ()
+                    + (hideout.built() ? " [built]" : " [planned]") + ": " + hideout.cutthroats() + " cutthroats, "
+                    + hideout.archers() + " archers" + (hideout.chief() ? ", the chief" : ", no chief");
+            source.sendSuccess(() -> Component.literal(line).withStyle(ChatFormatting.DARK_RED), false);
+        }
+        return 1;
+    }
+
+    private static int buildHideoutCommand(CommandSourceStack source) {
+        ServerLevel level = source.getLevel();
+        HideoutSavedData hideouts = HideoutSavedData.get(level);
+        Hideout hideout = KingdomBandits.chooseSite(level, KingdomSavedData.get(level), hideouts);
+        if (hideout == null) {
+            source.sendFailure(Component.literal("No site found. Hideouts need roads (/kingdom buildroads) and open wilderness."));
+            return 0;
+        }
+        hideouts.updateHideout(hideout);
+        source.sendSuccess(() -> Component.literal("Bandits will settle at " + hideout.center().getX() + ", "
+                + hideout.center().getZ() + " once that area is loaded.").withStyle(ChatFormatting.DARK_RED), true);
+        return 1;
+    }
+
+    private static int ambushCommand(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.literal("Only players can be ambushed."));
+            return 0;
+        }
+        int spawned = KingdomBandits.ambush(source.getLevel(), player);
+        source.sendSuccess(() -> Component.literal(spawned + " bandits attack!"), false);
         return 1;
     }
 }

@@ -4,6 +4,7 @@ package com.potato.kingdoms.kingdom_wars.kingdom;
 import com.potato.kingdoms.kingdom_wars.Kingdom_wars;
 import com.potato.kingdoms.kingdom_wars.entity.KingdomSoldierEntity;
 // Minecraft
+import com.potato.kingdoms.kingdom_wars.kingdom.ruin.KingdomRuins;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -92,8 +93,15 @@ public class KingdomUpgrades {
 
     public static void applyTo(KingdomSoldierEntity soldier, KingdomSavedData data){
         Kingdom kingdom = soldier.getKingdom();
-        int smithy = data.getUpgradeLevel(kingdom, Upgrade.SMITHY);
-        int training = data.getUpgradeLevel(kingdom, Upgrade.TRAINING);
+        int smithy = workingLevel(data, kingdom, Upgrade.SMITHY);
+        int training = workingLevel(data, kingdom, Upgrade.TRAINING);
+
+        if(KingdomRuins.isRuined(kingdom, Upgrade.SMITHY)){
+            smithy = 0;
+        }
+        if(KingdomRuins.isRuined(kingdom, Upgrade.TRAINING)){
+            training = 0;
+        }
 
         setBonus(soldier, Attributes.ARMOR, ARMOR_BONUS, smithy * ARMOR_PER_SMITHY);
         setBonus(soldier, Attributes.ATTACK_DAMAGE, DAMAGE_BONUS, training * DAMAGE_PER_TRAINING);
@@ -123,7 +131,7 @@ public class KingdomUpgrades {
     }
 
     public static double power(KingdomSavedData data, Kingdom kingdom){
-        int levels = data.getUpgradeLevel(kingdom, Upgrade.SMITHY) + data.getUpgradeLevel(kingdom, Upgrade.TRAINING);
+        int levels = workingLevel(data, kingdom, Upgrade.SMITHY) + workingLevel(data, kingdom, Upgrade.TRAINING);
         return 1.0 + levels * POWER_PER_LEVEL;
     }
 
@@ -131,5 +139,12 @@ public class KingdomUpgrades {
 
     public static double wallBonus(KingdomSavedData data, Kingdom kingdom){
         return BASE_WALL_BONUS + data.getUpgradeLevel(kingdom, Upgrade.WALLS) * WALL_BONUS_PER_LEVEL;
+    }
+
+    public static int workingLevel(KingdomSavedData data, Kingdom kingdom, Upgrade upgrade){
+        if(KingdomRuins.isRuined(kingdom, upgrade)){
+            return 0;
+        }
+        return data.getUpgradeLevel(kingdom, upgrade);
     }
 }

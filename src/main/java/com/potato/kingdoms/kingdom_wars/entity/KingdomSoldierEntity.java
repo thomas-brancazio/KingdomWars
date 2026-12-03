@@ -350,7 +350,10 @@ public class KingdomSoldierEntity extends PathfinderMob implements GeoEntity {
         }
     }
 
-    private boolean shouldStopFighting(LivingEntity target, ServerLevel level){
+    protected boolean shouldStopFighting(LivingEntity target, ServerLevel level){
+        if(target instanceof Outlaw){
+            return false;
+        }
         if(!target.isAlive()){
             return true;
         }

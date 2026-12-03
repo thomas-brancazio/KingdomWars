@@ -5,7 +5,11 @@ import com.potato.kingdoms.kingdom_wars.Kingdom_wars;
 import com.potato.kingdoms.kingdom_wars.entity.KingdomSoldierEntity;
 import com.potato.kingdoms.kingdom_wars.entity.KingdomSubjectEntity;
 // Minecraft
+import com.potato.kingdoms.kingdom_wars.entity.Outlaw;
+import com.potato.kingdoms.kingdom_wars.kingdom.fort.FortSavedData;
 import com.potato.kingdoms.kingdom_wars.kingdom.road.RoadSavedData;
+import com.potato.kingdoms.kingdom_wars.kingdom.ruin.KingdomRuins;
+import com.potato.kingdoms.kingdom_wars.kingdom.ruin.RuinSavedData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -120,7 +124,7 @@ public class KingdomWarfare {
         Map<Kingdom, Integer> forces = new EnumMap<>(Kingdom.class);
 
         for(KingdomSoldierEntity soldier : level.getEntitiesOfClass(KingdomSoldierEntity.class, zone,
-                soldier -> soldier.isAlive() && !(soldier instanceof KingdomSubjectEntity))){
+                soldier -> soldier.isAlive() && !(soldier instanceof KingdomSubjectEntity) && !(soldier instanceof Outlaw))){
             forces.merge(soldier.getKingdom(), 1, Integer::sum);
         }
         for(ServerPlayer player : level.players()){
@@ -177,6 +181,13 @@ public class KingdomWarfare {
             sendHome(level, data, party);
             return;
         }
+
+        BlockPos structure = KingdomRuins.chooseStructureTarget(level, data, party);
+        if(structure != null){
+            data.updateArmy(party.withTarget(structure.asLong()));
+            return;
+        }
+
         List<BlockPos> villages = data.getVillagesOf(enemy);
         if(!villages.isEmpty()){
             BlockPos next = villages.get(level.getRandom().nextInt(villages.size()));
@@ -197,6 +208,9 @@ public class KingdomWarfare {
 
     public static void siegeOnPaper(ServerLevel level, KingdomSavedData data, WarParty party){
         SIEGE_TIME.keySet().removeIf(id -> data.getArmy(id) == null);
+        if (KingdomRuins.siegeStructure(level, data, party)) {
+            return;
+        }
         if(handleOwnTarget(level, data, party)){
             return;
         }
@@ -391,7 +405,7 @@ public class KingdomWarfare {
         }
         // Our own village: we're a relief force. Safe now? March home
         if(!isThreatened(data, party)){
-            sendHome(level, data, party);
+            KingdomRuins.defendOrGoHome(level, data, party);
         }
         return true;
     }
@@ -482,7 +496,9 @@ public class KingdomWarfare {
         }
 
         if(conqueror != null && !conqueror.isRebels()){
-            int roads = RoadSavedData.get(level).transferRoads(loser, conqueror);
+            RoadSavedData.get(level).transferRoads(loser, conqueror);
+            FortSavedData.get(level).transferForts(loser, conqueror);
+            RuinSavedData.get(level).transferFortRuins(loser, conqueror);
         }
 
         data.removeCapital(loser);

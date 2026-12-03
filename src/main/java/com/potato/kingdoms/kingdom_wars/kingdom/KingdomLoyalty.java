@@ -4,6 +4,8 @@ package com.potato.kingdoms.kingdom_wars.kingdom;
 import com.potato.kingdoms.kingdom_wars.Kingdom_wars;
 import com.potato.kingdoms.kingdom_wars.entity.KingdomSoldierEntity;
 // Minecraft
+import com.potato.kingdoms.kingdom_wars.kingdom.bandit.KingdomBandits;
+import com.potato.kingdoms.kingdom_wars.kingdom.ruin.KingdomRuins;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -204,6 +206,15 @@ public class KingdomLoyalty {
             factors.add(new MoodFactor("Guarded by a " + fort, KingdomForts.FORT_MOOD));
         }
 
+        String ruin = KingdomRuins.ruinNear(kingdom, village);
+        if(ruin != null){
+            factors.add(new MoodFactor(capitalize(ruin) + " burned", KingdomRuins.RUIN_MOOD));
+        }
+
+        if(KingdomBandits.banditsNear(village)){
+            factors.add(new MoodFactor("Bandits nearby", KingdomBandits.BANDIT_MOOD));
+        }
+
         return factors;
     }
 
@@ -260,8 +271,12 @@ public class KingdomLoyalty {
 
         data.setEvent(village, new ActiveEvent(event.name(), event.getDays()));
 
-        KingdomArmies.announce(level, Component.literal((event.isGood() ? "✦ " : "⚠ ") + event.getDisplayName()
+        KingdomArmies.announceTo(level, Component.literal((event.isGood() ? "✦ " : "⚠ ") + event.getDisplayName()
                         + " in " + kingdom.getDisplayName() + "'s village at " + village.getX() + ", " + village.getZ() + ".")
                 .withStyle(event.isGood() ? ChatFormatting.GREEN : ChatFormatting.GOLD));
+    }
+
+    private static String capitalize(String text){
+        return text.isEmpty() ? text : Character.toUpperCase(text.charAt(0)) + text.substring(1);
     }
 }

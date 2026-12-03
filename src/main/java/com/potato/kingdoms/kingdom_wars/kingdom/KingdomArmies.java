@@ -8,6 +8,7 @@ import com.potato.kingdoms.kingdom_wars.entity.KingdomSoldierEntity;
 import com.potato.kingdoms.kingdom_wars.entity.ModEntities;
 // Minecraft
 import com.potato.kingdoms.kingdom_wars.kingdom.road.KingdomRoads;
+import com.potato.kingdoms.kingdom_wars.kingdom.ruin.KingdomRuins;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -147,8 +148,9 @@ public class KingdomArmies {
 
         if(members.isEmpty()){
             data.removeArmy(party.id());
-            announce(level, Component.literal(party.ownerKingdom().getDisplayName()
-                    + "'s war party has been destroyed!").withStyle(ChatFormatting.GRAY));
+            announceTo(level, Component.literal(party.ownerKingdom().getDisplayName()
+                            + "'s war party has been destroyed!").withStyle(ChatFormatting.GRAY),
+                    party.ownerKingdom(), party.enemyKingdom());
             return;
         }
 
@@ -157,6 +159,7 @@ public class KingdomArmies {
         int knights = 0;
         double sumX = 0;
         double sumZ = 0;
+        List<KingdomSoldierEntity> kept = new ArrayList<>();
         for(KingdomSoldierEntity member : members){
             if(member instanceof KingdomKnightEntity){
                 if(knights >= party.knights()){
@@ -179,20 +182,19 @@ public class KingdomArmies {
                 }
                 soldiers++;
             }
-
+            kept.add(member);
             sumX += member.getX();
             sumZ += member.getZ();
         }
 
-        double centerX = sumX / members.size();
-        double centerZ = sumZ / members.size();
+        double centerX = sumX / kept.size();
+        double centerZ = sumZ / kept.size();
         WarParty updated = party.withTroops(soldiers, archers).withKnights(knights).withPosition(centerX, centerZ);
 
         if(!isPlayerNear(level, centerX, centerZ, DEMATERIALIZE_DISTANCE)){
-            for(KingdomSoldierEntity member : members){
+            for(KingdomSoldierEntity member : kept){
                 member.discard();
             }
-
             data.updateArmy(updated.withPresent(false));
             return;
         }
@@ -211,13 +213,21 @@ public class KingdomArmies {
             return;
         }
 
-        // Give each soldier his next waypoint
         BlockPos target = current.targetPos();
-        for(KingdomSoldierEntity member : members){
-            // Villages: each soldier takes his own post around the square. Castles: gate, courtyard, throne
-            BlockPos waypoint = data.hasVillage(target)
-                    ? KingdomWarfare.guardPost(target, member)
-                    : KingdomWarfare.approachPoint(level, data, target, member.blockPosition());
+        int spread = KingdomRuins.spreadRadius(level, data, current);
+
+        for(KingdomSoldierEntity member : kept){
+            BlockPos waypoint;
+            if(data.hasVillage(target)){
+                // Villages: each soldier takes his own post around the square
+                waypoint = KingdomWarfare.guardPost(target, member);
+            } else if(spread > 0){
+                // Camps and structures: surround it
+                waypoint = spreadPost(level, target, member, spread);
+            } else {
+                // Castles: gate, courtyard, throne
+                waypoint = KingdomWarfare.approachPoint(level, data, target, member.blockPosition());
+            }
             member.setMarchTarget(waypoint);
         }
     }
@@ -267,10 +277,10 @@ public class KingdomArmies {
                     data.removeArmy(winner.id());
                 }
 
-                announce(level, Component.literal("⚔ Battle near " + (int) winner.x() + ", " + (int) winner.z()
+                announceTo(level, Component.literal("⚔ Battle near " + (int) winner.x() + ", " + (int) winner.z()
                                 + ": " + winner.ownerKingdom().getDisplayName() + " defeated "
                                 + loser.ownerKingdom().getDisplayName() + "'s war party!")
-                        .withStyle(winner.ownerKingdom().getColor()));
+                        .withStyle(winner.ownerKingdom().getColor()), winner.ownerKingdom(), loser.ownerKingdom());
             }
         }
     }
@@ -310,8 +320,9 @@ public class KingdomArmies {
         if(crushRebels){
             BlockPos target = uprisings.get(level.getRandom().nextInt(uprisings.size()));
             WarParty party = createParty(data, kingdom, Kingdom.REBELS, target);
-            announce(level, Component.literal("⚑ " + kingdom.getDisplayName() + " marches to crush the rebellion at "
-                    + target.getX() + ", " + target.getZ() + "!").withStyle(kingdom.getColor(), ChatFormatting.BOLD));
+            announceTo(level, Component.literal("⚑ " + kingdom.getDisplayName() + " marches to crush the rebellion at "
+                            + target.getX() + ", " + target.getZ() + "!").withStyle(kingdom.getColor(), ChatFormatting.BOLD),
+                    kingdom, Kingdom.REBELS);
             return party;
         }
 
@@ -323,14 +334,15 @@ public class KingdomArmies {
 
         WarParty party = createParty(data, kingdom, enemy, target);
         String knightText = party.knights() > 0 ? ", " + party.knights() + " knights" : "";
-        announce(level, Component.literal("⚑ " + kingdom.getDisplayName() + " raises a war party ("
-                + party.soldiers() + " swordsmen, " + party.archers() + " archers" + knightText
-                + ") and marches on " + enemy.getDisplayName() + "!").withStyle(kingdom.getColor(), ChatFormatting.BOLD));
+        announceTo(level, Component.literal("⚑ " + kingdom.getDisplayName() + " raises a war party ("
+                        + party.soldiers() + " swordsmen, " + party.archers() + " archers" + knightText
+                        + ") and marches on " + enemy.getDisplayName() + "!").withStyle(kingdom.getColor(), ChatFormatting.BOLD),
+                kingdom, enemy);
 
         if(data.hasVillage(target) && data.countArmiesOf(enemy) < MAX_ARMIES && data.trySpendGold(enemy, ARMY_COST)){
             createParty(data, enemy, kingdom, target);
-            announce(level, Component.literal("⛨ " + enemy.getDisplayName() + " sends soldiers to defend the village at "
-                    + target.getX() + ", " + target.getZ() + "!").withStyle(enemy.getColor()));
+            announceTo(level, Component.literal("⛨ " + enemy.getDisplayName() + " sends soldiers to defend the village at "
+                    + target.getX() + ", " + target.getZ() + "!").withStyle(enemy.getColor()), enemy, kingdom);
         }
         return party;
     }
@@ -387,6 +399,19 @@ public class KingdomArmies {
         level.getServer().getPlayerList().broadcastSystemMessage(message, false);
     }
 
+    // Sends a message only to players who serve one of these kingdoms
+    public static void announceTo(ServerLevel level, Component message, Kingdom... kingdoms){
+        for(ServerPlayer player : level.getServer().getPlayerList().getPlayers()){
+            Kingdom theirs = PlayerKingdoms.getKingdom(player);
+            for(Kingdom kingdom : kingdoms){
+                if(theirs == kingdom){
+                    player.sendSystemMessage(message);
+                    break;
+                }
+            }
+        }
+    }
+
     private static boolean isObsolete(KingdomSavedData data, WarParty party){
         Kingdom owner = party.ownerKingdom();
         Kingdom enemy = party.enemyKingdom();
@@ -430,11 +455,32 @@ public class KingdomArmies {
     }
 
     public static int fullKnights(KingdomSavedData data, Kingdom kingdom){
-        if(data.getUpgradeLevel(kingdom, Upgrade.SMITHY) < Upgrade.MAX_LEVEL
-                || data.getUpgradeLevel(kingdom, Upgrade.TRAINING) < Upgrade.MAX_LEVEL){
+        if(KingdomUpgrades.workingLevel(data, kingdom, Upgrade.SMITHY) < Upgrade.MAX_LEVEL
+                || KingdomUpgrades.workingLevel(data, kingdom, Upgrade.TRAINING) < Upgrade.MAX_LEVEL){
             return 0;
         }
-        return Math.min(MAX_ARMY_ARCHERS, 1 + data.getVillagesOf(kingdom).size() / 3);
+        return Math.min(MAX_ARMY_KNIGHTS, 1 + data.getVillagesOf(kingdom).size() / 3);
+    }
+
+    public static void retarget(ServerLevel level, KingdomSavedData data, WarParty party, BlockPos target){
+        // The army's record
+        WarParty moved = party.withTarget(target.asLong());
+        data.updateArmy(moved);
+        // Its soldiers, if it's in the world right now
+        if(moved.present()){
+            for(KingdomSoldierEntity soldier : findMembers(level, moved)){
+                soldier.setMarchTarget(target);
+            }
+        }
+    }
+
+    public static BlockPos spreadPost(ServerLevel level, BlockPos target, KingdomSoldierEntity member, int radius){
+        double angle = member.getId() * 2.39996;
+        int distance = radius + (member.getId() % 3) - 1;
+        int x = target.getX() + (int) Math.round(Math.cos(angle) * distance);
+        int z = target.getZ() + (int) Math.round(Math.sin(angle) * distance);
+
+        return new BlockPos(x, KingdomCamps.findGround(level, x, z) + 1, z);
     }
 
 }

@@ -3,6 +3,7 @@ package com.potato.kingdoms.kingdom_wars.entity;
 // Our Kingdom enum
 import com.geckolib.constant.dataticket.DataTicket;
 import com.geckolib.event.GeoRenderEvent;
+import com.geckolib.model.GeoModel;
 import com.geckolib.renderer.GeoEntityRenderer;
 import com.geckolib.renderer.base.GeoRenderState;
 import com.geckolib.renderer.layer.builtin.ItemInHandGeoLayer;
@@ -20,6 +21,11 @@ public class KingdomSoldierRenderer<R extends LivingEntityRenderState & GeoRende
     public KingdomSoldierRenderer(EntityRendererProvider.Context context, String baseName){
         super(context, new KingdomSoldierModel(baseName)); //render model and animations
         this.withRenderLayer(new ItemInHandGeoLayer<>(context, this)); //render weapon
+    }
+
+    public KingdomSoldierRenderer(EntityRendererProvider.Context context, GeoModel<KingdomSoldierEntity> model){
+        super(context, model);
+        this.withRenderLayer(new ItemInHandGeoLayer<>(context, this)); // render weapon
     }
 
     @Override

@@ -1,0 +1,115 @@
+---- Minecraft Crash Report ----
+// Hi. I'm Minecraft, and I'm a crashaholic.
+
+Time: 2026-12-02 23:35:50
+Description: Exception in server tick loop
+
+java.lang.NullPointerException: Cannot invoke "net.minecraft.world.entity.ai.attributes.AttributeSupplier.getValue(net.minecraft.core.Holder)" because "this.supplier" is null
+	at TRANSFORMER/minecraft@26.3/net.minecraft.world.entity.ai.attributes.AttributeMap.getValue(AttributeMap.java:60) ~[minecraft-patched-26.3.0.100.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.world.entity.LivingEntity.getAttributeValue(LivingEntity.java:2328) ~[minecraft-patched-26.3.0.100.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:geckolib.mixins.json:common.LivingEntityMixin from mod geckolib]}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.world.entity.LivingEntity.getMaxHealth(LivingEntity.java:2114) ~[minecraft-patched-26.3.0.100.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:geckolib.mixins.json:common.LivingEntityMixin from mod geckolib]}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.world.entity.LivingEntity.<init>(LivingEntity.java:309) ~[minecraft-patched-26.3.0.100.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:geckolib.mixins.json:common.LivingEntityMixin from mod geckolib]}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.world.entity.Mob.<init>(Mob.java:155) ~[minecraft-patched-26.3.0.100.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.world.entity.PathfinderMob.<init>(PathfinderMob.java:17) ~[minecraft-patched-26.3.0.100.jar:?] {}
+	at TRANSFORMER/kingdom_wars@1.0-SNAPSHOT/com.potato.kingdoms.kingdom_wars.entity.KingdomSoldierEntity.<init>(KingdomSoldierEntity.java:65) ~[main/:?] {}
+	at TRANSFORMER/kingdom_wars@1.0-SNAPSHOT/com.potato.kingdoms.kingdom_wars.entity.BanditEntity.<init>(BanditEntity.java:26) ~[main/:?] {}
+	at TRANSFORMER/kingdom_wars@1.0-SNAPSHOT/com.potato.kingdoms.kingdom_wars.entity.BanditChiefEntity.<init>(BanditChiefEntity.java:17) ~[main/:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.world.entity.EntityType.create(EntityType.java:348) ~[minecraft-patched-26.3.0.100.jar:?] {neoforge.coremods:method_redirector}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.world.entity.EntityType.create(EntityType.java:344) ~[minecraft-patched-26.3.0.100.jar:?] {neoforge.coremods:method_redirector}
+	at TRANSFORMER/kingdom_wars@1.0-SNAPSHOT/com.potato.kingdoms.kingdom_wars.kingdom.CastleKingdoms.spawnUnit(CastleKingdoms.java:165) ~[main/:?] {}
+	at TRANSFORMER/kingdom_wars@1.0-SNAPSHOT/com.potato.kingdoms.kingdom_wars.kingdom.bandit.KingdomBandits.match(KingdomBandits.java:320) ~[main/:?] {}
+	at TRANSFORMER/kingdom_wars@1.0-SNAPSHOT/com.potato.kingdoms.kingdom_wars.kingdom.bandit.KingdomBandits.postBand(KingdomBandits.java:305) ~[main/:?] {}
+	at TRANSFORMER/kingdom_wars@1.0-SNAPSHOT/com.potato.kingdoms.kingdom_wars.kingdom.bandit.KingdomBandits.onLevelTick(KingdomBandits.java:233) ~[main/:?] {}
+	at net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar:?] {}
+	at net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar:?] {}
+	at TRANSFORMER/neoforge@26.3.0.100/net.neoforged.neoforge.event.EventHooks.fireLevelTickPost(EventHooks.java:1020) ~[neoforge-26.3.0.100-universal.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1147) ~[minecraft-patched-26.3.0.100.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1004) ~[minecraft-patched-26.3.0.100.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:154) ~[minecraft-patched-26.3.0.100.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1036) ~[minecraft-patched-26.3.0.100.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.server.IntegratedServer.processPacketsAndTick(IntegratedServer.java:124) ~[minecraft-patched-26.3.0.100.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:769) [minecraft-patched-26.3.0.100.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:306) [minecraft-patched-26.3.0.100.jar:?] {neoforge:access_transformer}
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?] {}
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- System Details --
+Details:
+	Minecraft Version: 26.3
+	Minecraft Version ID: 26.3
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 25.0.4.1, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 520787376 bytes (496 MiB) / 1824522240 bytes (1740 MiB) up to 8489271296 bytes (8096 MiB)
+	Memory (heap): init: 508MiB, used: 1236MiB, committed: 1740MiB, max: 8096MiB
+	Memory (non-heap): init: 007MiB, used: 255MiB, committed: 274MiB, max: 000MiB
+	CPUs: 16
+	Processor Vendor: AuthenticAMD
+	Processor Name: AMD Ryzen 7 9700X 8-Core Processor             
+	Identifier: AuthenticAMD Family 26 Model 68 Stepping 0
+	Microarchitecture: unknown
+	Frequency (GHz): 3.79
+	Number of physical packages: 1
+	Number of physical CPUs: 8
+	Number of logical CPUs: 16
+	Graphics card #0 name: NVIDIA GeForce RTX 5070
+	Graphics card #0 vendor: NVIDIA
+	Graphics card #0 VRAM (MiB): 12227.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 32.0.16.1692
+	Memory slot #0 capacity (MiB): 16384.00
+	Memory slot #0 clockSpeed (GHz): 4.80
+	Memory slot #0 type: DDR5
+	Memory slot #1 capacity (MiB): 16384.00
+	Memory slot #1 clockSpeed (GHz): 4.80
+	Memory slot #1 type: DDR5
+	Virtual memory max (MiB): 38517.08
+	Virtual memory used (MiB): 34015.84
+	Swap memory total (MiB): 6144.00
+	Swap memory used (MiB): 73.70
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 259712.88, total: 1889775.00
+	Space in storage for workdir (MiB): available: 259712.88, total: 1889775.00
+	Operating System Version: Microsoft Windows 11 (Home) build 26200
+	Process Elevated: false
+	Process Loads: Uptime: 37s, user: 128s (347.60%), kernel: 12s (32.24%), total: 139s (379.84%)
+	Process Virtual Size (MiB): 2545.69
+	Process Resident Size (MiB): 2613.63
+	JVM Flags: 1 total; -XX:StackShadowPages=32
+	Debug Flags: 0 total; 
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['Dev'/17, l='ServerLevel[New World]', x=138.04, y=124.87, z=989.23]]
+	Active Data Packs: vanilla, mod_data, mod/geckolib, mod/neoforge, mod/kingdom_wars
+	Available Data Packs: minecart_improvements, redstone_experiments, trade_rebalance, vanilla, mod/geckolib, mod/kingdom_wars, mod/neoforge, mod_data
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Experimental
+	World Seed: -1064608537492241014
+	Suppressed Exceptions: ~~NONE~~
+	Type: Integrated Server
+	Is Modded: Definitely; Client brand changed to 'neoforge'; Server brand changed to 'neoforge'
+	Launched Version: 26.3.0.100
+	Class Processors: 
+		04.14%: neoforge:access_transformer
+		00.00%: neoforge:neoforge_dev_dist_cleaner
+		00.00%: neoforge:mixin_frame_context
+		00.00%: neoforge:computing_frames (marker)
+		00.00%: neoforge:runtime_enum_extender
+		00.20%: neoforge:mixin
+		00.00%: neoforge:simple_processors_default (marker)
+		00.01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.biome.biome
+		00.01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.block.flowerpotblock
+		00.01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.levelgen.structure.structure
+		00.24%: neoforge.coremods:method_redirector
+	Mod List: 
+		geckolib-neoforge-26.3-5.5.7.jar                  |GeckoLib 5                    |geckolib                      |5.5.7               |Manifest: 0ec0677c0e2f24fd5925aabe999dd2af2393662a26b16b00f688cf38838b08e3
+		main                                              |Kingdom Wars                  |kingdom_wars                  |1.0-SNAPSHOT        |Manifest: NOSIGNATURE
+		minecraft-patched-26.3.0.100.jar                  |Minecraft                     |minecraft                     |26.3                |Manifest: NOSIGNATURE
+		neoforge-26.3.0.100-universal.jar                 |NeoForge                      |neoforge                      |26.3.0.100          |Manifest: NOSIGNATURE
+	Crash Report UUID: 9c0082da-da2d-4ab0-9770-bebf786157b7
+	FML: 12.0.12
+	NeoForge: 26.3.0.100

@@ -41,6 +41,11 @@ public class KingdomRoads {
 
     private static final int MAX_BRIDGE = 40;
 
+    private static final int VALLEY_DEPTH = 8;
+    private static final int PIT_LENGTH = 8;
+    private static final int NO_VALLEY = -1;
+    private static final int NOT_LOADED = -2;
+
     public static void planRoads(ServerLevel level, KingdomSavedData data){
         RoadSavedData roads = RoadSavedData.get(level);
         for(Kingdom kingdom : Kingdom.realms()){
@@ -164,7 +169,9 @@ public class KingdomRoads {
                     continue;
                 }
 
-                paveSection(level, data, ends[0], ends[1], steps, first, last);
+                if(!paveSection(level, data, ends[0], ends[1], steps, first, last)){
+                    continue;
+                }
                 road = road.withPaved(section);
                 roads.updateRoad(road);
                 budget--;
@@ -175,34 +182,44 @@ public class KingdomRoads {
         }
     }
 
-    private static void paveSection(ServerLevel level, KingdomSavedData data, BlockPos start, BlockPos end,
-                                    int steps, int first, int last){
+    // Lays one section of road. Returns false if it must wait for the land ahead to load
+    private static boolean paveSection(ServerLevel level, KingdomSavedData data, BlockPos start, BlockPos end,
+                                       int steps, int first, int last){
         boolean alongX = Math.abs(end.getX() - start.getX()) >= Math.abs(end.getZ() - start.getZ());
         BlockPos before = pointAt(start, end, steps, Math.max(0, first - 1));
-        int roadY = KingdomCamps.findGround(level, before.getX(), before.getZ());
+        int beforeY = KingdomCamps.findGround(level, before.getX(), before.getZ());
+        boolean beforeIsBuilding = isBuilding(level.getBlockState(new BlockPos(before.getX(), beforeY, before.getZ())));
+        int roadY = beforeIsBuilding ? Integer.MIN_VALUE : beforeY;
 
         int step = first;
         while(step <= last){
             BlockPos point = pointAt(start, end, steps, step);
             int groundY = KingdomCamps.findGround(level, point.getX(), point.getZ());
             BlockPos ground = new BlockPos(point.getX(), groundY, point.getZ());
-            boolean water = !level.getBlockState(ground).getFluidState().isEmpty();
+            BlockState groundState = level.getBlockState(ground);
+
+            if(isBuilding(groundState)){
+                step++;
+                continue;
+            }
+
+            boolean water = !groundState.getFluidState().isEmpty();
 
             if(isNearSettlement(data, point) && !water){
                 step++;
                 continue;
             }
 
-            if(water){
-                buildBridge(level, ground, alongX, step, false);
+            if(roadY == Integer.MIN_VALUE){
                 roadY = groundY;
-                step++;
-                continue;
             }
 
-            if(groundY < roadY - HOLE_DEPTH){
-                int far = findFarSide(level, start, end, steps, step, roadY);
-                if(far != -1){
+            if(groundY < roadY || water){
+                int far = findValleyEnd(level, start, end, steps, step, roadY);
+                if(far == NOT_LOADED){
+                    return false;
+                }
+                if(far != NO_VALLEY){
                     BlockPos farPoint = pointAt(start, end, steps, far);
                     int farY = KingdomCamps.findGround(level, farPoint.getX(), farPoint.getZ());
                     int span = far - step + 1;
@@ -216,29 +233,28 @@ public class KingdomRoads {
                     continue;
                 }
             }
+
+            if(water){
+                buildBridge(level, ground, alongX, step, false);
+                roadY = groundY;
+                step++;
+                continue;
+            }
+
             roadY = paveStep(level, point, alongX, step);
             step++;
         }
-    }
-
-    private static int findFarSide(ServerLevel level, BlockPos start, BlockPos end, int steps, int from, int roadY){
-        for(int ahead = from + 1; ahead <= Math.min(steps, from + MAX_BRIDGE); ahead++){
-            BlockPos p = pointAt(start, end, steps, ahead);
-            if(!level.hasChunkAt(p)){
-                return -1;
-            }
-            int y = KingdomCamps.findGround(level, p.getX(), p.getZ());
-            boolean water = !level.getBlockState(new BlockPos(p.getX(), y, p.getZ())).getFluidState().isEmpty();
-            if(!water && y >= roadY - HOLE_DEPTH){
-                return ahead;
-            }
-        }
-        return -1;
+        return true;
     }
 
     private static boolean isNearSettlement(KingdomSavedData data, BlockPos point){
-        if(data.findNearestVillage(point, VILLAGE_EDGE) != null){
-            return true;
+        BlockPos village = data.findNearestVillage(point, VILLAGE_EDGE + 200);
+        if(village != null){
+            double dx = village.getX() - point.getX();
+            double dz = village.getZ() - point.getZ();
+            if(dx * dx + dz * dz < VILLAGE_EDGE * VILLAGE_EDGE){
+                return true;
+            }
         }
         for(Kingdom kingdom : Kingdom.realms()){
             BlockPos capital = data.getCapital(kingdom);
@@ -400,10 +416,53 @@ public class KingdomRoads {
         if(steps == 0){
             return;
         }
+        KingdomSavedData data = KingdomSavedData.get(level);
         boolean alongX = Math.abs(to.getX() - from.getX()) >= Math.abs(to.getZ() - from.getZ());
         for(int step = 0; step <= steps; step++){
-            paveStep(level, pointAt(from, to, steps, step), alongX, step + 1);
+            BlockPos point = pointAt(from, to, steps, step);
+            if(isNearSettlement(data, point)){
+                continue;
+            }
+            paveStep(level, point, alongX, step + 1);
         }
+    }
+
+    private static boolean isBuilding(BlockState state){
+        return state.is(BlockTags.PLANKS) || state.is(BlockTags.WOOL) || state.is(BlockTags.STAIRS)
+                || state.is(BlockTags.SLABS) || state.is(BlockTags.WALLS) || state.is(BlockTags.FENCES)
+                || state.is(BlockTags.TERRACOTTA) || state.is(BlockTags.IMPERMEABLE)
+                || state.is(Blocks.BRICKS) || state.is(Blocks.STONE_BRICKS) || state.is(Blocks.HAY_BLOCK);
+    }
+
+    private static int findValleyEnd(ServerLevel level, BlockPos start, BlockPos end, int steps, int from, int roadY){
+        int lowest = roadY;
+        boolean wet = false;
+        for(int ahead = from; ahead <= Math.min(steps, from + MAX_BRIDGE); ahead++){
+            BlockPos p = pointAt(start, end, steps, ahead);
+            if(!level.hasChunkAt(p)){
+                return NOT_LOADED;
+            }
+            int y = KingdomCamps.findGround(level, p.getX(), p.getZ());
+            BlockState state = level.getBlockState(new BlockPos(p.getX(), y, p.getZ()));
+            if(isBuilding(state)){
+                continue;
+            }
+            if(!state.getFluidState().isEmpty()){
+                wet = true;
+                lowest = Math.min(lowest, y);
+                continue;
+            }
+            if(ahead > from && y >= roadY - 1){
+                int depth = roadY - lowest;
+                if(depth >= VALLEY_DEPTH || (wet && depth > HOLE_DEPTH)
+                        || (depth > HOLE_DEPTH && ahead - from <= PIT_LENGTH)) {
+                    return ahead;
+                }
+                return NO_VALLEY;
+            }
+            lowest = Math.min(lowest, y);
+        }
+        return NO_VALLEY;
     }
 }
 

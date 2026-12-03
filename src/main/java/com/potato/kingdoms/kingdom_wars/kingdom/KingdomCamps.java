@@ -8,6 +8,7 @@ import com.potato.kingdoms.kingdom_wars.entity.ModEntities;
 // Minecraft
 import com.potato.kingdoms.kingdom_wars.kingdom.fort.Fort;
 import com.potato.kingdoms.kingdom_wars.kingdom.fort.FortSavedData;
+import com.potato.kingdoms.kingdom_wars.kingdom.ruin.KingdomRuins;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -81,9 +82,6 @@ public class KingdomCamps {
 
     private static final double CAMP_SPOT_DISTANCE = 64;
 
-    private static final long CAMP_COOLDOWN = 2 * 24000L;
-    private static final Map<String, Long> LAST_BURNED = new HashMap<>();
-
     // ===== PLANNING CAMPS (on tax day) =====
 
     public static Camp newCamp(Kingdom kingdom, BlockPos site){
@@ -99,12 +97,12 @@ public class KingdomCamps {
                 continue;
             }
 
-            BlockPos site = chooseSite(data, kingdom, level.getRandom());
-            if(site == null || !data.trySpendGold(kingdom, CAMP_COST)){
+            if(isRecovering(level, kingdom)){
                 continue;
             }
 
-            if(isRecovering(level, kingdom)){
+            BlockPos site = chooseSite(data, kingdom, level.getRandom());
+            if(site == null || !data.trySpendGold(kingdom, CAMP_COST)){
                 continue;
             }
 
@@ -354,7 +352,7 @@ public class KingdomCamps {
     private static void burn(ServerLevel level, KingdomSavedData data, Camp camp, Kingdom attacker){
         data.addRuin(camp, true);
         data.removeCamp(camp);
-        LAST_BURNED.put(camp.owner(), level.getGameTime());
+        KingdomRuins.recordCampBurned(level, camp);
         KingdomArmies.announce(level, Component.literal("🔥 " + attacker.getDisplayName() + " has burned "
                 + camp.ownerKingdom().getDisplayName() + "'s war camp!").withStyle(attacker.getColor(), ChatFormatting.BOLD));
     }
@@ -399,6 +397,10 @@ public class KingdomCamps {
         boolean isVillage = data.hasVillage(target);
         boolean isCapital = data.getCapitalOwner(target) != null;
         boolean isCamp = data.getCamp(party.target()) != null;
+
+        if(KingdomRuins.isStructureTarget(level, data, party.target())){
+            return party;
+        }
 
         if(!isVillage && !isCapital && !isCamp){
             KingdomWarfare.sendToNextTarget(level, data, party);
@@ -473,7 +475,7 @@ public class KingdomCamps {
     }
 
     public static boolean isClearSite(KingdomSavedData data, BlockPos site){
-        if(data.findNearestVillage(site, VILLAGE_CLEARANCE) != null && !nearOtherBuildings(data, site)){
+        if(data.findNearestVillage(site, VILLAGE_CLEARANCE) != null || nearOtherBuildings(data, site)){
             return false;
         }
         for(Camp camp : data.getCamps()){
@@ -510,7 +512,7 @@ public class KingdomCamps {
         BURNING.remove(camp.pos());
         data.addRuin(camp, false);
         data.removeCamp(camp);
-        KingdomArmies.announce(level, Component.literal("⛺ With the war over, " + camp.ownerKingdom().getDisplayName()
+        KingdomArmies.announceTo(level, Component.literal("⛺ With the war over, " + camp.ownerKingdom().getDisplayName()
                         + " breaks camp at " + camp.center().getX() + ", " + camp.center().getZ() + ".")
                 .withStyle(camp.ownerKingdom().getColor()));
     }
@@ -645,12 +647,8 @@ public class KingdomCamps {
         return Math.sqrt(dx * dx + dz * dz);
     }
 
-    public static boolean isRecovering(ServerLevel level, Kingdom kingdom){
-        Long burnedAt = LAST_BURNED.get(kingdom.name());
-        if(burnedAt == null){
-            return false;
-        }
-        return level.getGameTime() - burnedAt < CAMP_COOLDOWN;
+    public static boolean isRecovering(ServerLevel level, Kingdom kingdom) {
+        return KingdomRuins.isCampRecovering(level, kingdom);
     }
 
 }

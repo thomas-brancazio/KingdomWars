@@ -5,7 +5,9 @@ import com.potato.kingdoms.kingdom_wars.Kingdom_wars;
 // Our gold coin item
 import com.potato.kingdoms.kingdom_wars.item.ModItems;
 // Minecraft: text styles
+import com.potato.kingdoms.kingdom_wars.kingdom.bandit.KingdomBandits;
 import com.potato.kingdoms.kingdom_wars.kingdom.road.KingdomRoads;
+import com.potato.kingdoms.kingdom_wars.kingdom.ruin.KingdomRuins;
 import net.minecraft.ChatFormatting;
 // Minecraft: chat text
 import net.minecraft.network.chat.Component;
@@ -91,7 +93,9 @@ public class KingdomEconomy {
         KingdomUpgrades.buyUpgrades(level, data);
         KingdomRoads.planRoads(level, data);
         KingdomCamps.planCamps(level, data);
+        KingdomRuins.planRepairs(level, data);
         KingdomForts.planForts(level, data);
+        KingdomBandits.planHideouts(level, data);
         KingdomArmies.raiseArmies(level, data);
 
         for(Kingdom kingdom : Kingdom.realms()){

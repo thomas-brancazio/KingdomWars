@@ -1,0 +1,78 @@
+{
+  "stats": {
+    "minecraft:mined": {
+      "minecraft:short_grass": 3,
+      "minecraft:oak_leaves": 1,
+      "minecraft:spruce_fence": 2
+    },
+    "minecraft:custom": {
+      "minecraft:damage_resisted": 619,
+      "minecraft:time_since_rest": 129038,
+      "minecraft:walk_one_cm": 50775,
+      "minecraft:leave_game": 7,
+      "minecraft:mob_kills": 43,
+      "minecraft:damage_taken": 1150,
+      "minecraft:play_time": 64519,
+      "minecraft:damage_dealt": 6287,
+      "minecraft:damage_absorbed": 1388,
+      "minecraft:jump": 437,
+      "minecraft:time_since_death": 64519,
+      "minecraft:drop": 3,
+      "minecraft:sprint_one_cm": 136998,
+      "minecraft:fall_one_cm": 15350,
+      "minecraft:total_world_time": 68348,
+      "minecraft:fly_one_cm": 6466575,
+      "minecraft:walk_on_water_one_cm": 126,
+      "minecraft:crouch_one_cm": 384,
+      "minecraft:sneak_time": 3405,
+      "minecraft:climb_one_cm": 600
+    },
+    "minecraft:killed": {
+      "kingdom_wars:kingdom_archer": 1,
+      "minecraft:skeleton": 1,
+      "minecraft:phantom": 1,
+      "kingdom_wars:bandit": 20,
+      "kingdom_wars:bandit_chief": 2,
+      "kingdom_wars:bandit_archer": 9,
+      "minecraft:spider": 3
+    },
+    "minecraft:dropped": {
+      "minecraft:phantom_membrane": 1,
+      "minecraft:ladder": 1,
+      "minecraft:stick": 1
+    },
+    "minecraft:used": {
+      "minecraft:enchanted_golden_apple": 11,
+      "minecraft:dirt_path": 116,
+      "minecraft:egg": 1,
+      "minecraft:bow": 85,
+      "minecraft:iron_sword": 130
+    },
+    "minecraft:picked_up": {
+      "minecraft:egg": 1,
+      "minecraft:straw_bed": 3,
+      "minecraft:birch_sapling": 1,
+      "minecraft:stick": 5,
+      "minecraft:rabbit_hide": 5,
+      "minecraft:wildflowers": 6,
+      "minecraft:copper_boots": 1,
+      "minecraft:spruce_fence": 2,
+      "minecraft:bone": 4,
+      "minecraft:copper_chestplate": 1,
+      "minecraft:oak_sapling": 2,
+      "minecraft:bundle": 1,
+      "minecraft:leaf_litter": 1,
+      "minecraft:phantom_membrane": 2,
+      "minecraft:string": 6,
+      "minecraft:lantern": 2,
+      "minecraft:glass_bottle": 1,
+      "minecraft:white_candle": 7,
+      "minecraft:wheat_seeds": 3,
+      "minecraft:ladder": 2,
+      "minecraft:abandoned_camp_map": 1,
+      "minecraft:map": 1,
+      "minecraft:spider_eye": 1
+    }
+  },
+  "DataVersion": 5023
+}

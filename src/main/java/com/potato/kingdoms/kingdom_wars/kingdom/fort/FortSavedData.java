@@ -85,4 +85,13 @@ public class FortSavedData extends SavedData {
             this.setDirty();
         }
     }
+
+    public void transferForts(Kingdom from, Kingdom to) {
+        for (Fort fort : getForts()) {
+            if (fort.owner().equals(from.name())) {
+                updateFort(new Fort(to.name(), fort.type(), fort.pos(), fort.pathTo(), fort.built(),
+                        fort.soldiers(), fort.archers()));
+            }
+        }
+    }
 }
